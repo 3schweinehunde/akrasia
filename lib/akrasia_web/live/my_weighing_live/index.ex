@@ -7,6 +7,7 @@ defmodule AkrasiaWeb.MyWeighingLive.Index do
   use AkrasiaWeb, :live_view
 
   alias Akrasia.Weighings
+  alias AkrasiaWeb.Format
 
   @per_page 20
   @sort_fields Map.new(Weighings.sortable_fields(), &{Atom.to_string(&1), &1})
@@ -48,10 +49,10 @@ defmodule AkrasiaWeb.MyWeighingLive.Index do
           </thead>
           <tbody>
             <tr :for={weighing <- @weighings} id={"weighing-#{weighing.id}"}>
-              <td>{weighing.date}</td>
-              <td>{weighing.weight}</td>
-              <td>{weighing.abdominal_girth}</td>
-              <td>{weighing.adipose}</td>
+              <td>{Format.date(weighing.date)}</td>
+              <td>{Format.number(weighing.weight)}</td>
+              <td>{Format.number(weighing.abdominal_girth)}</td>
+              <td>{Format.number(weighing.adipose)}</td>
               <td class="flex justify-end gap-2">
                 <.link navigate={~p"/weighings/#{weighing}/edit"} class="btn btn-ghost btn-xs">
                   {gettext("Edit")}

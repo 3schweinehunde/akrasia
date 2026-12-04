@@ -6,6 +6,10 @@
 // push_event: "user-series" after a new weighing, "comparator-series" when a
 // comparator is chosen. Colors follow the DaisyUI theme (Latte / Mocha) and
 // are re-read when the theme changes.
+//
+// The page language comes in data-locale (#84): ECharts gets its German
+// locale (month names on the time axis), and the tooltip's date and the BMI
+// values are formatted like AkrasiaWeb.Format on the server.
 import * as echarts from "echarts/core"
 import {LineChart} from "echarts/charts"
 import {
@@ -16,6 +20,7 @@ import {
   TooltipComponent,
 } from "echarts/components"
 import {CanvasRenderer} from "echarts/renderers"
+import langDE from "echarts/i18n/langDE-obj.js"
 
 echarts.use([
   LineChart,
@@ -26,6 +31,23 @@ echarts.use([
   TooltipComponent,
   CanvasRenderer,
 ])
+echarts.registerLocale("DE", langDE)
+
+const pad = (number) => String(number).padStart(2, "0")
+
+// "2026-12-04" in English, "04.12.2026" in German; ECharts hands over
+// timestamps in local time (it parses "2026-12-04" as local midnight)
+export function formatDate(timestamp, locale) {
+  const date = new Date(timestamp)
+  const [year, month, day] = [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())]
+
+  return locale === "de" ? `${day}.${month}.${year}` : `${year}-${month}-${day}`
+}
+
+// "24.69" in English, "24,69" in German
+export function formatNumber(value, locale) {
+  return new Intl.NumberFormat(locale, {maximumFractionDigits: 2, useGrouping: false}).format(value)
+}
 
 function themeColor(name) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
@@ -33,13 +55,14 @@ function themeColor(name) {
 
 export const BmiChart = {
   mounted() {
-    const {name, series, targetBmi, targetLabel} = this.el.dataset
+    const {name, series, targetBmi, targetLabel, locale} = this.el.dataset
     this.user = {name: name, data: JSON.parse(series)}
     this.comparator = {name: null, data: []}
     this.targetBmi = targetBmi ? parseFloat(targetBmi) : null
     this.targetLabel = targetLabel
+    this.locale = locale === "de" ? "de" : "en"
 
-    this.chart = echarts.init(this.el)
+    this.chart = echarts.init(this.el, null, {locale: this.locale.toUpperCase()})
     this.render()
 
     this.handleEvent("user-series", ({name, data}) => {
@@ -75,6 +98,8 @@ export const BmiChart = {
     const userColor = themeColor("--color-primary")
     const comparatorColor = themeColor("--color-secondary")
     const targetColor = themeColor("--color-success")
+    const date = (timestamp) => formatDate(timestamp, this.locale)
+    const number = (value) => formatNumber(value, this.locale)
 
     const series = [
       {
@@ -88,7 +113,11 @@ export const BmiChart = {
           symbol: "none",
           silent: true,
           lineStyle: {type: "dashed", color: targetColor},
-          label: {formatter: `${this.targetLabel} {c}`, color: text, position: "insideEndTop"},
+          label: {
+            formatter: ({value}) => `${this.targetLabel} ${number(value)}`,
+            color: text,
+            position: "insideEndTop",
+          },
           data: [{yAxis: this.targetBmi}],
         },
       },
@@ -119,20 +148,22 @@ export const BmiChart = {
     this.chart.setOption(
       {
         textStyle: {color: text},
-        tooltip: {trigger: "axis"},
+        tooltip: {trigger: "axis", valueFormatter: number},
         legend: {textStyle: {color: text}, top: 0},
         grid: {left: 50, right: 30, top: 40, bottom: 70},
         xAxis: {
           type: "time",
           axisLine: {lineStyle: {color: grid}},
           axisLabel: {color: text},
+          // also the tooltip's header
+          axisPointer: {label: {formatter: ({value}) => date(value)}},
         },
         yAxis: {
           type: "value",
           name: "BMI",
           scale: true,
           nameTextStyle: {color: text},
-          axisLabel: {color: text},
+          axisLabel: {color: text, formatter: number},
           splitLine: {lineStyle: {color: grid}},
         },
         dataZoom,

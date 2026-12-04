@@ -4,6 +4,7 @@ defmodule AkrasiaWeb.LocaleTest do
 
   import Phoenix.LiveViewTest
   import Akrasia.AccountsFixtures
+  import Akrasia.WeighingsFixtures
 
   alias Akrasia.Accounts
   alias Akrasia.Accounts.Scope
@@ -202,6 +203,27 @@ defmodule AkrasiaWeb.LocaleTest do
 
       assert html =~ "muss ein @-Zeichen enthalten"
       assert html =~ "darf nicht leer sein"
+    end
+
+    test "dates and numbers in German (#84)", %{conn: conn} do
+      user = profile_user_fixture()
+
+      weighing_fixture(Scope.for_user(user), %{
+        date: ~D[2026-12-04],
+        weight: "82.5",
+        adipose: "21.3"
+      })
+
+      conn = log_in_user(conn, user)
+
+      {:ok, _lv, html} = live(conn, ~p"/weighings")
+      assert html =~ "04.12.2026"
+      assert html =~ "82,5"
+      assert html =~ "21,3"
+
+      {:ok, _lv, html} = live(conn, ~p"/diagram")
+      assert html =~ "04.12.2026: 82,5 kg"
+      assert html =~ ~s(data-locale="de")
     end
 
     test "mails go out in the page language (#82)", %{conn: conn} do

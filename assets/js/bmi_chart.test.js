@@ -8,7 +8,7 @@ const chart = vi.hoisted(() => ({
   dispose: vi.fn(),
 }))
 
-vi.mock("echarts/core", () => ({use: vi.fn(), init: vi.fn(() => chart)}))
+vi.mock("echarts/core", () => ({use: vi.fn(), registerLocale: vi.fn(), init: vi.fn(() => chart)}))
 vi.mock("echarts/charts", () => ({LineChart: {}}))
 vi.mock("echarts/components", () => ({
   DataZoomComponent: {},
@@ -20,7 +20,7 @@ vi.mock("echarts/components", () => ({
 vi.mock("echarts/renderers", () => ({CanvasRenderer: {}}))
 
 import * as echarts from "echarts/core"
-import {BmiChart} from "./bmi_chart"
+import {BmiChart, formatDate, formatNumber} from "./bmi_chart"
 
 const series = [
   ["2026-11-01", 24.69],
@@ -82,7 +82,7 @@ describe("BmiChart", () => {
   it("draws the user's series from the data attributes", () => {
     const {el} = mountHook()
 
-    expect(echarts.init).toHaveBeenCalledWith(el)
+    expect(echarts.init).toHaveBeenCalledWith(el, null, {locale: "EN"})
     const [option, opts] = chart.setOption.mock.calls[0]
     expect(opts).toEqual({replaceMerge: ["series"]})
     expect(option.series).toHaveLength(1)
@@ -96,7 +96,30 @@ describe("BmiChart", () => {
     const markLine = lastOption().series[0].markLine
     expect(markLine.data).toEqual([{yAxis: 22.5}])
     expect(markLine.lineStyle).toEqual({type: "dashed", color: "#40a02b"})
-    expect(markLine.label.formatter).toBe("Target BMI {c}")
+    expect(markLine.label.formatter({value: 22.5})).toBe("Target BMI 22.5")
+  })
+
+  it("uses the German locale and formats in German (#84)", () => {
+    const {el} = mountHook({targetBmi: "22.5", targetLabel: "Ziel-BMI", locale: "de"})
+
+    expect(echarts.init).toHaveBeenCalledWith(el, null, {locale: "DE"})
+    const option = lastOption()
+    expect(option.series[0].markLine.label.formatter({value: 22.5})).toBe("Ziel-BMI 22,5")
+    expect(option.tooltip.valueFormatter(24.691)).toBe("24,69")
+    expect(option.yAxis.axisLabel.formatter(25)).toBe("25")
+    const header = option.xAxis.axisPointer.label.formatter
+    expect(header({value: new Date(2026, 11, 4).getTime()})).toBe("04.12.2026")
+  })
+
+  it("formats dates and numbers in English by default", () => {
+    mountHook({locale: "xx"})
+
+    expect(echarts.init.mock.calls.at(-1)[2]).toEqual({locale: "EN"})
+    const option = lastOption()
+    expect(option.tooltip.valueFormatter(24.691)).toBe("24.69")
+    expect(option.xAxis.axisPointer.label.formatter({value: new Date(2026, 0, 5).getTime()})).toBe(
+      "2026-01-05",
+    )
   })
 
   it("has no target line without a target BMI", () => {
@@ -166,5 +189,14 @@ describe("BmiChart", () => {
     expect(chart.setOption.mock.calls.length).toBe(calls)
     expect(chart.resize).not.toHaveBeenCalled()
     expect(colorScheme.removeEventListener).toHaveBeenCalledWith("change", hook.onThemeChange)
+  })
+})
+
+describe("formatDate and formatNumber", () => {
+  it("pads days and months, no thousands separators", () => {
+    expect(formatDate(new Date(2026, 2, 7).getTime(), "de")).toBe("07.03.2026")
+    expect(formatDate(new Date(2026, 2, 7).getTime(), "en")).toBe("2026-03-07")
+    expect(formatNumber(1234.5, "de")).toBe("1234,5")
+    expect(formatNumber(1234.5, "en")).toBe("1234.5")
   })
 })

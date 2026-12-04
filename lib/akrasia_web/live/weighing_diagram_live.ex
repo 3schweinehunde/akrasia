@@ -15,6 +15,7 @@ defmodule AkrasiaWeb.WeighingDiagramLive do
 
   alias Akrasia.Weighings
   alias Akrasia.Weighings.Weighing
+  alias AkrasiaWeb.Format
 
   @impl true
   def render(assigns) do
@@ -46,6 +47,7 @@ defmodule AkrasiaWeb.WeighingDiagramLive do
               data-series={Jason.encode!(@series)}
               data-target-bmi={@target_bmi}
               data-target-label={gettext("Target BMI")}
+              data-locale={@locale}
             >
             </div>
           </div>
@@ -78,7 +80,7 @@ defmodule AkrasiaWeb.WeighingDiagramLive do
 
           <section :if={@last_weighing} id="last-weighing">
             <h2 class="mb-2 text-xl">{gettext("Last weighing")}</h2>
-            <p>{@last_weighing.date}: {@last_weighing.weight} kg</p>
+            <p>{Format.date(@last_weighing.date)}: {Format.number(@last_weighing.weight)} kg</p>
           </section>
 
           <section>
