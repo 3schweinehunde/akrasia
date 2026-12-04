@@ -1,0 +1,79 @@
+<%!-- German version of privacy.html.heex (#83); keep both in step --%>
+<Layouts.app flash={@flash} current_scope={@current_scope}>
+  <div class="mx-auto max-w-3xl space-y-4">
+    <h1 class="text-3xl">Datenschutzerklärung</h1>
+
+    <p>Wir verarbeiten Ihre Daten ausschließlich auf Grundlage der gesetzlichen Bestimmungen
+    (DSGVO, TKG 2003). In dieser Datenschutzerklärung informieren wir Sie über die wichtigsten
+    Aspekte der Datenverarbeitung im Rahmen unserer Website.</p>
+
+    <p>Akrasia versucht, so viele Daten wie nötig und so wenige wie möglich über Sie zu speichern.
+    Alle erhobenen Daten sind für das Angebot des Dienstes erforderlich. Akrasia hat nicht die
+    Absicht, demografische Daten zu erheben oder einzelne Personen zu identifizieren.</p>
+
+    <h2 class="text-2xl pt-4">Kommunikation mit uns</h2>
+
+    <p>Wenn Sie uns eine E-Mail senden, speichern wir Ihre Daten sechs Monate lang, um Ihre Anfrage
+    bearbeiten zu können und für den Fall von Anschlussfragen. Diese Daten geben wir nicht weiter.</p>
+
+    <h2 class="text-2xl pt-4">Protokollierung</h2>
+
+    <p>Wir protokollieren die Zugriffe auf unseren Webserver eine Woche lang, um Fehler in unserer
+    Anwendung und Serverinfrastruktur beheben zu können. Die Protokolle enthalten folgende Daten:</p>
+
+    <ul class="ml-6 list-disc">
+      <li>User-Agent, also Browsertyp, Browserversion und Betriebssystem, wie von Ihrem Browser übermittelt</li>
+      <li>Referrer-URL, also die Seite, auf der sich der Link befand, über den Sie zu uns gekommen sind</li>
+      <li>IP-Adresse</li>
+      <li>Datum und Uhrzeit</li>
+    </ul>
+
+    <p>Außerdem protokollieren wir Ihre Zugriffe auf dem Anwendungsserver eine Stunde lang,
+    ausschließlich zur Fehlersuche. Diese Protokolle enthalten keine IP-Adressen, nur Zeitstempel
+    und den aufgerufenen Pfad.</p>
+
+    <p>Akrasia verwendet keinen Webanalysedienst und kein Content Delivery Network. Es werden keine
+    Daten an Dritte übermittelt.</p>
+
+    <h2 class="text-2xl pt-4">Cookies und lokaler Speicher</h2>
+
+    <p>Akrasia verwendet ein Cookie, um Ihre Sitzung zu erkennen. Es heißt _akrasia_key und ist
+    signiert, damit es nicht manipuliert werden kann. Es enthält die Sitzung: im Wesentlichen ein
+    CSRF-Token, die Sprache der Seiten und, wenn Sie angemeldet sind, ein Anmelde-Token, damit wir
+    prüfen können, dass die Daten von Ihnen und nur von Ihrem Browser gesendet wurden.</p>
+
+    <p>Wenn Sie auf einem Gerät angemeldet bleiben möchten, speichert ein zweites signiertes Cookie,
+    _akrasia_web_user_remember_me, das Anmelde-Token 14 Tage lang.</p>
+
+    <p>Wenn Sie mit dem EN/DE-Schalter eine Sprache wählen, speichert das Cookie locale Ihre Wahl
+    ein Jahr lang. Wenn Sie angemeldet sind, wird die Sprache auch in Ihrem Konto gespeichert.</p>
+
+    <p>Anmelde-Tokens werden auch auf unserem Server gespeichert. Sie werden beim Abmelden gelöscht
+    und nach 14 Tagen ungültig. Wenn Sie die Cookies in Ihrem Browser löschen, müssen Sie sich
+    erneut anmelden.</p>
+
+    <p>Das Farbschema, das Sie wählen (hell, dunkel oder wie das System), wird nur im lokalen
+    Speicher Ihres Browsers gespeichert und nie an uns gesendet.</p>
+
+    <h2 class="text-2xl pt-4">Ihre Rechte</h2>
+
+    <p>Ihnen stehen grundsätzlich die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung,
+    Datenübertragbarkeit, Widerruf und Widerspruch zu. Wenn Sie glauben, dass die Verarbeitung Ihrer
+    Daten gegen das Datenschutzrecht verstößt oder Ihre datenschutzrechtlichen Ansprüche sonst in
+    einer Weise verletzt worden sind, können Sie sich bei der Aufsichtsbehörde beschweren. In
+    Österreich ist dies die Datenschutzbehörde.</p>
+
+    <h2 class="text-2xl pt-4">Kontakt</h2>
+
+    <p>Sie erreichen uns unter:</p>
+
+    <p>Mag. Stefan Haslinger<br/>
+    Vorgartenstraße 145/2/3<br/>
+    1020 Wien, Österreich</p>
+
+    <ul>
+      <li>Twitter: <a class="link" href="https://twitter.com/informatom">@informatom</a></li>
+      <li>E-Mail: <a class="link" href="mailto:stefan.haslinger@informatom.com">stefan.haslinger@informatom.com</a></li>
+    </ul>
+  </div>
+</Layouts.app>
