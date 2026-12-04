@@ -71,6 +71,9 @@ defmodule AkrasiaWeb.Router do
 
     backpex_routes()
 
+    # test error for the error mails (#73), button in the admin layout
+    post "/exception-notification", Admin.ExceptionNotificationController, :create
+
     live_session :admin,
       on_mount: [
         {AkrasiaWeb.UserAuth, :require_admin},

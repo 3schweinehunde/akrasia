@@ -31,6 +31,17 @@
       </li>
       <li>
         <.link
+          href={~p"/admin/exception-notification"}
+          method="post"
+          data-confirm="Raise a test error? It should arrive as an error mail."
+          class="flex justify-between hover:bg-base-200"
+        >
+          <p>Test error mail</p>
+          <.icon name="hero-envelope" class="size-5" />
+        </.link>
+      </li>
+      <li>
+        <.link
           href={~p"/users/log-out"}
           method="delete"
           class="text-error flex justify-between hover:bg-base-200"
