@@ -61,6 +61,7 @@ defmodule AkrasiaWeb.Router do
     end
 
     post "/users/update-password", UserSessionController, :update_password
+    post "/users/delete-account", UserSessionController, :delete_account
   end
 
   # Admin pages (Backpex, #46): the plug checks every HTTP request, the

@@ -11,7 +11,7 @@ msgstr ""
 "Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/akrasia_web/live/user_live/settings.ex:128
+#: lib/akrasia_web/live/user_live/settings.ex:166
 #, elixir-autogen, elixir-format
 msgid "A link to confirm your email change has been sent to the new address."
 msgstr "Ein Link zur Bestätigung wurde an die neue E-Mail-Adresse gesendet."
@@ -129,6 +129,7 @@ msgstr "Noch kein Konto?"
 #: lib/akrasia_web/live/user_live/login.ex:79
 #: lib/akrasia_web/live/user_live/registration.ex:42
 #: lib/akrasia_web/live/user_live/settings.ex:23
+#: lib/akrasia_web/live/user_live/settings.ex:91
 #, elixir-autogen, elixir-format
 msgid "Email"
 msgstr "E-Mail-Adresse"
@@ -138,12 +139,12 @@ msgstr "E-Mail-Adresse"
 msgid "Email address and password:"
 msgstr "E-Mail-Adresse und Passwort:"
 
-#: lib/akrasia_web/live/user_live/settings.ex:80
+#: lib/akrasia_web/live/user_live/settings.ex:115
 #, elixir-autogen, elixir-format
 msgid "Email change link is invalid or it has expired."
 msgstr "Der Link zur Änderung der E-Mail-Adresse ist ungültig oder abgelaufen."
 
-#: lib/akrasia_web/live/user_live/settings.ex:77
+#: lib/akrasia_web/live/user_live/settings.ex:112
 #, elixir-autogen, elixir-format
 msgid "Email changed successfully."
 msgstr "E-Mail-Adresse erfolgreich geändert."
@@ -237,7 +238,7 @@ msgstr "Nur dieses Mal anmelden"
 msgid "Log out"
 msgstr "Abmelden"
 
-#: lib/akrasia_web/controllers/user_session_controller.ex:83
+#: lib/akrasia_web/controllers/user_session_controller.ex:110
 #, elixir-autogen, elixir-format
 msgid "Logged out successfully."
 msgstr "Erfolgreich abgemeldet."
@@ -588,7 +589,7 @@ msgstr "Zu viele fehlgeschlagene Anmeldeversuche. Bitte versuchen Sie es in eini
 msgid "Language"
 msgstr "Sprache"
 
-#: lib/akrasia_web/live/user_live/settings.ex:134
+#: lib/akrasia_web/live/user_live/settings.ex:172
 #, elixir-autogen, elixir-format
 msgid "The email could not be sent. Please try again later."
 msgstr "Die E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es später noch einmal."
@@ -597,3 +598,29 @@ msgstr "Die E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es später 
 #, elixir-autogen, elixir-format
 msgid "Your account was created, but the email could not be sent. Please request a login link here later."
 msgstr "Ihr Konto wurde angelegt, aber die E-Mail konnte nicht gesendet werden. Bitte fordern Sie hier später einen Anmeldelink an."
+
+#: lib/akrasia_web/live/user_live/settings.ex:82
+#: lib/akrasia_web/live/user_live/settings.ex:100
+#, elixir-autogen, elixir-format
+msgid "Delete account"
+msgstr "Konto löschen"
+
+#: lib/akrasia_web/live/user_live/settings.ex:98
+#, elixir-autogen, elixir-format
+msgid "Deleting..."
+msgstr "Wird gelöscht …"
+
+#: lib/akrasia_web/controllers/user_session_controller.ex:93
+#, elixir-autogen, elixir-format
+msgid "The email address doesn't match your account."
+msgstr "Die E-Mail-Adresse passt nicht zu Ihrem Konto."
+
+#: lib/akrasia_web/live/user_live/settings.ex:84
+#, elixir-autogen, elixir-format
+msgid "This deletes your account and all your weighings. It cannot be undone. To confirm, enter your email address."
+msgstr "Damit werden Ihr Konto und alle Ihre Wägungen gelöscht. Das kann nicht rückgängig gemacht werden. Geben Sie zur Bestätigung Ihre E-Mail-Adresse ein."
+
+#: lib/akrasia_web/controllers/user_session_controller.ex:103
+#, elixir-autogen, elixir-format
+msgid "Your account and all your weighings have been deleted."
+msgstr "Ihr Konto und alle Ihre Wägungen wurden gelöscht."

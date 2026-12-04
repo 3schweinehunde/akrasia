@@ -65,6 +65,41 @@ defmodule AkrasiaWeb.UserLive.Settings do
           {gettext("Save Password")}
         </.button>
       </.form>
+
+      <div class="divider" />
+
+      <%!-- #100: the button works only once the email is typed in, then the
+           form is submitted to UserSessionController.delete_account --%>
+      <.form
+        for={@delete_form}
+        id="delete_account_form"
+        action={~p"/users/delete-account"}
+        method="post"
+        phx-change="validate_delete"
+        phx-submit="delete_account"
+        phx-trigger-action={@trigger_delete}
+      >
+        <h2 class="text-lg font-semibold">{gettext("Delete account")}</h2>
+        <p class="mb-2 text-sm">
+          {gettext(
+            "This deletes your account and all your weighings. It cannot be undone. To confirm, enter your email address."
+          )}
+        </p>
+        <.input
+          field={@delete_form[:email]}
+          type="email"
+          label={gettext("Email")}
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <.button
+          class="btn btn-error"
+          disabled={!@delete_confirmed?}
+          phx-disable-with={gettext("Deleting...")}
+        >
+          {gettext("Delete account")}
+        </.button>
+      </.form>
     </Layouts.app>
     """
   end
@@ -94,6 +129,9 @@ defmodule AkrasiaWeb.UserLive.Settings do
       |> assign(:email_form, to_form(email_changeset))
       |> assign(:password_form, to_form(password_changeset))
       |> assign(:trigger_submit, false)
+      |> assign(:delete_form, to_form(%{"email" => ""}, as: "account"))
+      |> assign(:delete_confirmed?, false)
+      |> assign(:trigger_delete, false)
 
     {:ok, socket}
   end
@@ -150,6 +188,27 @@ defmodule AkrasiaWeb.UserLive.Settings do
       |> to_form()
 
     {:noreply, assign(socket, password_form: password_form)}
+  end
+
+  def handle_event("validate_delete", %{"account" => params}, socket) do
+    confirmed? =
+      Accounts.account_deletion_confirmed?(socket.assigns.current_scope.user, params["email"])
+
+    {:noreply,
+     assign(socket, delete_form: to_form(params, as: "account"), delete_confirmed?: confirmed?)}
+  end
+
+  def handle_event("delete_account", %{"account" => params}, socket) do
+    user = socket.assigns.current_scope.user
+    true = Accounts.sudo_mode?(user)
+
+    if Accounts.account_deletion_confirmed?(user, params["email"]) do
+      {:noreply,
+       assign(socket, delete_form: to_form(params, as: "account"), trigger_delete: true)}
+    else
+      {:noreply,
+       assign(socket, delete_form: to_form(params, as: "account"), delete_confirmed?: false)}
+    end
   end
 
   def handle_event("update_password", params, socket) do

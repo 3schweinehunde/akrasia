@@ -204,6 +204,33 @@ defmodule Akrasia.Accounts do
     |> update_user_and_delete_all_tokens()
   end
 
+  @doc """
+  Whether `email` confirms the deletion of the user's account: it is the
+  user's email, ignoring case and surrounding spaces (the column is citext).
+  """
+  def account_deletion_confirmed?(%User{email: user_email}, email) when is_binary(email) do
+    String.downcase(String.trim(email)) == String.downcase(user_email)
+  end
+
+  def account_deletion_confirmed?(%User{}, _email), do: false
+
+  @doc """
+  Deletes the user (#100). The database deletes their tokens and weighings
+  with them (foreign keys with `on_delete: :delete_all`).
+
+  Returns `{:ok, {user, tokens}}` with the deleted tokens, so the caller can
+  disconnect their LiveViews (`AkrasiaWeb.UserAuth.disconnect_sessions/1`).
+  """
+  def delete_user(%User{} = user) do
+    Repo.transact(fn ->
+      tokens = Repo.all_by(UserToken, user_id: user.id)
+
+      with {:ok, user} <- Repo.delete(user) do
+        {:ok, {user, tokens}}
+      end
+    end)
+  end
+
   ## Session
 
   @doc """

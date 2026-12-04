@@ -412,4 +412,36 @@ defmodule Akrasia.AccountsTest do
       refute inspect(%User{password: "123456"}) =~ "password: \"123456\""
     end
   end
+
+  describe "account_deletion_confirmed?/2 (#100)" do
+    test "needs the user's email, ignoring case and spaces" do
+      user = user_fixture(email: "Someone@Example.com")
+
+      assert Accounts.account_deletion_confirmed?(user, "someone@example.com ")
+      refute Accounts.account_deletion_confirmed?(user, "other@example.com")
+      refute Accounts.account_deletion_confirmed?(user, "")
+      refute Accounts.account_deletion_confirmed?(user, nil)
+    end
+  end
+
+  describe "delete_user/1 (#100)" do
+    test "deletes the user with their tokens and weighings, nobody else's" do
+      user = user_fixture()
+      other = user_fixture()
+      Akrasia.WeighingsFixtures.weighing_fixture(Akrasia.Accounts.Scope.for_user(user))
+
+      other_weighing =
+        Akrasia.WeighingsFixtures.weighing_fixture(Akrasia.Accounts.Scope.for_user(other))
+
+      token = Accounts.generate_user_session_token(user)
+
+      assert {:ok, {%User{}, tokens}} = Accounts.delete_user(user)
+      assert Enum.any?(tokens, &(&1.token == token))
+
+      refute Repo.get(User, user.id)
+      refute Repo.get_by(UserToken, user_id: user.id)
+      assert [^other_weighing] = Repo.all(Akrasia.Weighings.Weighing)
+      assert Repo.get(User, other.id)
+    end
+  end
 end
