@@ -26,9 +26,11 @@ defmodule AkrasiaWeb.MyWeighingLive.Index do
         </:actions>
       </.header>
 
-      <p :if={@count == 0} class="py-8 text-center opacity-75">
-        {gettext("No weighings yet.")}
-      </p>
+      <%!-- the mascot cheers the first weighing on (#113) --%>
+      <div :if={@count == 0} class="flex flex-col items-center gap-4 py-8">
+        <img src={~p"/images/mascot.webp"} alt="" width="405" height="480" class="w-32" />
+        <p class="opacity-75">{gettext("No weighings yet.")}</p>
+      </div>
 
       <div :if={@count > 0} class="overflow-x-auto rounded-box bg-base-100">
         <table id="weighings" class="table table-zebra">

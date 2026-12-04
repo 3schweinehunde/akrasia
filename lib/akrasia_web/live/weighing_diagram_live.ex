@@ -33,9 +33,13 @@ defmodule AkrasiaWeb.WeighingDiagramLive do
             </span>
           </div>
 
-          <p :if={@user.height && !@last_weighing} class="opacity-75">
-            {gettext("No weighings yet. Enter your first weighing to start your diagram.")}
-          </p>
+          <%!-- the mascot cheers the first weighing on (#113) --%>
+          <div :if={@user.height && !@last_weighing} class="flex items-center gap-4">
+            <img src={~p"/images/mascot.webp"} alt="" width="405" height="480" class="w-16" />
+            <p class="opacity-75">
+              {gettext("No weighings yet. Enter your first weighing to start your diagram.")}
+            </p>
+          </div>
 
           <div class="rounded-box bg-base-100 p-2">
             <div
