@@ -11,7 +11,24 @@ defmodule Akrasia.MixProject do
       aliases: aliases(),
       deps: deps(),
       compilers: [:phoenix_live_view] ++ Mix.compilers(),
-      listeners: [Phoenix.CodeReloader]
+      listeners: [Phoenix.CodeReloader],
+      usage_rules: usage_rules()
+    ]
+  end
+
+  # `mix usage_rules.sync` rewrites only the part of CLAUDE.md between the
+  # usage-rules markers; sub-rules (e.g. phoenix:liveview) are included (#52).
+  defp usage_rules do
+    [
+      file: "CLAUDE.md",
+      usage_rules: [
+        {:igniter, link: :markdown},
+        {:claude, link: :markdown},
+        {:usage_rules, link: :markdown},
+        {:phoenix, link: :markdown},
+        {:sobelow, link: :markdown},
+        {:backpex, link: :markdown}
+      ]
     ]
   end
 

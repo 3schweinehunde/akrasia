@@ -5,7 +5,8 @@ has learned about this project. The setup is the same as in the sibling project 
 (`../pan`). **Save new learnings here, not in local memory:** a short rule in this file,
 details in a `docs/claude/<topic>.md` file. Commit these changes like any other change.
 The repo is public on GitHub: never write IP addresses, private hostnames, secrets or names
-of private people into these files.
+of private people into these files. Keep everything above `<!-- usage-rules-start -->`:
+`mix usage_rules.sync` rewrites only the part between the markers.
 
 ## Working with the user
 
@@ -71,8 +72,11 @@ project (generate one in the scratchpad as reference when needed) and on pan.
   It dispatches `akrasia:theme-changed`.
 - Chart: ECharts 6 (Apache 2.0, #51). Not ApexCharts: it left MIT after 4.7.0, and its
   license from 5.0 on needs a paid OEM license for products used by others.
-- Dev tools like pan: tidewave, claude + usage_rules + igniter, credo (`.credo.exs` from
-  pan), sobelow (setup still open, #52).
+- Dev tools like pan (#52, details in [docs/claude/dev-tools.md](docs/claude/dev-tools.md)):
+  Tidewave (dev plug, `.mcp.json` on :4000, the same port as pan's dev server), the claude
+  package (`.claude.exs`: compile + format hooks, generated `.claude/`), usage_rules
+  (config in `mix.exs`), igniter, credo (`.credo.exs` from pan), sobelow (`.sobelow-conf`,
+  `.sobelow-skips`).
 - Content-Security-Policy (#70): `AkrasiaWeb.ContentSecurityPolicy` in the browser
   pipeline, report-only in dev/test, enforced in prod. Inline scripts need
   `nonce={@conn.assigns[:csp_nonce]}` (only the theme script in `root.html.heex` has one).
@@ -86,6 +90,8 @@ mix phx.server            # dev on :4000 (esbuild + tailwind watchers)
 mix test                  # creates and migrates the test DB first
 mix precommit             # compile --warnings-as-errors, deps.unlock --unused, format, test
 mix credo --strict
+mix sobelow               # reports nothing; any output is new and needs a look
+mix usage_rules.sync      # after adding a dep with usage rules (list in mix.exs)
 mix gettext.extract --merge   # before every commit touching texts; then clear "fuzzy"
                               # flags in priv/gettext/en (they are wrong guesses, as in pan)
 mix assets.deploy         # tailwind + esbuild --minify, phx.digest
@@ -224,3 +230,68 @@ Prod is deployed and run the same way as pan, with Erlang and Elixir installed v
 - Git remotes: `code`, `gitea` and `github` (public). Work happens on `master` until
   the switch to `main` (#50).
 - Known bugs and cleanups are tracked in [backlog.md](backlog.md), not here.
+
+<!-- usage-rules-start -->
+<!-- igniter-start -->
+## igniter usage
+_A code generation and project patching framework_
+
+[igniter usage rules](deps/igniter/usage-rules.md)
+<!-- igniter-end -->
+<!-- claude-start -->
+## claude usage
+_Batteries-included Claude Code integration for Elixir projects_
+
+[claude usage rules](deps/claude/usage-rules.md)
+<!-- claude-end -->
+<!-- claude:subagents-start -->
+## claude:subagents usage
+[claude:subagents usage rules](deps/claude/usage-rules/subagents.md)
+<!-- claude:subagents-end -->
+<!-- usage_rules-start -->
+## usage_rules usage
+_A config-driven dev tool for Elixir projects to manage AGENTS.md files and agent skills from dependencies_
+
+[usage_rules usage rules](deps/usage_rules/usage-rules.md)
+<!-- usage_rules-end -->
+<!-- usage_rules:elixir-start -->
+## usage_rules:elixir usage
+[usage_rules:elixir usage rules](deps/usage_rules/usage-rules/elixir.md)
+<!-- usage_rules:elixir-end -->
+<!-- usage_rules:otp-start -->
+## usage_rules:otp usage
+[usage_rules:otp usage rules](deps/usage_rules/usage-rules/otp.md)
+<!-- usage_rules:otp-end -->
+<!-- phoenix:ecto-start -->
+## phoenix:ecto usage
+[phoenix:ecto usage rules](deps/phoenix/usage-rules/ecto.md)
+<!-- phoenix:ecto-end -->
+<!-- phoenix:elixir-start -->
+## phoenix:elixir usage
+[phoenix:elixir usage rules](deps/phoenix/usage-rules/elixir.md)
+<!-- phoenix:elixir-end -->
+<!-- phoenix:html-start -->
+## phoenix:html usage
+[phoenix:html usage rules](deps/phoenix/usage-rules/html.md)
+<!-- phoenix:html-end -->
+<!-- phoenix:liveview-start -->
+## phoenix:liveview usage
+[phoenix:liveview usage rules](deps/phoenix/usage-rules/liveview.md)
+<!-- phoenix:liveview-end -->
+<!-- phoenix:phoenix-start -->
+## phoenix:phoenix usage
+[phoenix:phoenix usage rules](deps/phoenix/usage-rules/phoenix.md)
+<!-- phoenix:phoenix-end -->
+<!-- sobelow-start -->
+## sobelow usage
+_Security-focused static analysis for Elixir & the Phoenix framework_
+
+[sobelow usage rules](deps/sobelow/usage-rules.md)
+<!-- sobelow-end -->
+<!-- backpex-start -->
+## backpex usage
+_Highly customizable administration panel for Phoenix LiveView applications._
+
+[backpex usage rules](deps/backpex/usage-rules.md)
+<!-- backpex-end -->
+<!-- usage-rules-end -->

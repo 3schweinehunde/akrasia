@@ -18,12 +18,9 @@ leave prod not running until then. akrasia is in light use (13 weighings
 since June 2026); the user has informed the users, and the plan stays (#53).
 
 - **#17 Finish the stack upgrade.** Steps 1, 2, 3a (app shell), 3b (auth),
-  3c (weighings, diagram) and 3d (Backpex admin) are done; each step is committed separately
+  3c (weighings, diagram), 3d (Backpex admin) and 3e (migrations, dev
+  tools, CSP) are done; each step is committed separately
   when the user says "commit". Still open:
-  - **3e: migrations and dev tools:**
-    - #52 Set up the dev tools like pan: tidewave, claude + usage_rules +
-      igniter (installer), sobelow (`.sobelow-conf`). `.credo.exs` exists;
-      igniter and igniter_js are already in the deps (3d).
   - At the end: update CLAUDE.md where it still describes the old code, and
     check that `mix precommit` passes.
 - **#16 The chart hook has no automated test** (`assets/js/bmi_chart.js`);
