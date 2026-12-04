@@ -11,6 +11,7 @@ import {hooks as colocatedHooks} from "phoenix-colocated/akrasia"
 import topbar from "../vendor/topbar"
 import {BmiChart} from "./bmi_chart"
 import "./theme_toggle"
+import "./language_toggle"
 import {Hooks as BackpexHooks, backpexParams} from "backpex"
 
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")

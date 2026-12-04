@@ -1,7 +1,8 @@
 defmodule AkrasiaWeb.Layouts do
   @moduledoc """
   Layouts and related function components: the root layout (root.html.heex),
-  the app layout with navbar and footer, the flash group and the theme toggle.
+  the app layout with navbar and footer, the flash group, the language and
+  the theme toggle.
   """
   use AkrasiaWeb, :html
 
@@ -52,6 +53,7 @@ defmodule AkrasiaWeb.Layouts do
             <li><.link href={~p"/users/register"} class="link">{gettext("Register")}</.link></li>
             <li><.link href={~p"/users/log-in"} class="link">{gettext("Log in")}</.link></li>
           <% end %>
+          <li><.language_toggle /></li>
           <li><.theme_toggle /></li>
         </ul>
       </nav>
@@ -158,6 +160,40 @@ defmodule AkrasiaWeb.Layouts do
         title={gettext("Dark (Mocha)")}
       >
         <.icon name="hero-moon-micro" class="size-4" />
+      </button>
+    </div>
+    """
+  end
+
+  @doc """
+  EN / DE switch in the navbar, next to the theme toggle (#80), like pan.
+
+  assets/js/language_toggle.js posts the choice to
+  `AkrasiaWeb.LocaleController` and reloads the page. Language names stay in
+  their own language. Not on the admin pages, which are English only (#81).
+  """
+  def language_toggle(assigns) do
+    current = Gettext.get_locale(AkrasiaWeb.Gettext)
+
+    assigns =
+      assign(
+        assigns,
+        :choices,
+        for(locale <- AkrasiaWeb.Locale.locales(), do: {locale, locale == current})
+      )
+
+    ~H"""
+    <div class="join" role="group" aria-label={gettext("Language")}>
+      <button
+        :for={{locale, active?} <- @choices}
+        type="button"
+        class={["btn btn-xs join-item", active? && "btn-active"]}
+        data-locale-choice={locale}
+        title={AkrasiaWeb.Locale.name(locale)}
+        lang={locale}
+        aria-pressed={to_string(active?)}
+      >
+        {String.upcase(locale)}
       </button>
     </div>
     """

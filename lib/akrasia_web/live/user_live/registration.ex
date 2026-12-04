@@ -118,8 +118,9 @@ defmodule AkrasiaWeb.UserLive.Registration do
     {:noreply, assign_form(socket, Map.put(changeset, :action, :validate))}
   end
 
+  # the page language becomes the user's setting (#79)
   defp register(socket, user_params) do
-    case Accounts.register_user(user_params) do
+    case Accounts.register_user(Map.put(user_params, "locale", socket.assigns.locale)) do
       {:ok, user} ->
         {:ok, _} =
           Accounts.deliver_login_instructions(

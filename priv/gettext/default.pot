@@ -32,7 +32,7 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:41
+#: lib/akrasia_web/components/layouts.ex:42
 #, elixir-autogen, elixir-format
 msgid "Admin"
 msgstr ""
@@ -42,13 +42,13 @@ msgstr ""
 msgid "Already registered?"
 msgstr ""
 
-#: lib/akrasia_web/live/user_live/registration.ex:142
+#: lib/akrasia_web/live/user_live/registration.ex:143
 #, elixir-autogen, elixir-format
 msgid "An email was sent to %{email}, please access it to confirm your account."
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:106
-#: lib/akrasia_web/components/layouts.ex:121
+#: lib/akrasia_web/components/layouts.ex:108
+#: lib/akrasia_web/components/layouts.ex:123
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr ""
@@ -104,12 +104,12 @@ msgstr ""
 msgid "Creating account..."
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:158
+#: lib/akrasia_web/components/layouts.ex:160
 #, elixir-autogen, elixir-format
 msgid "Dark (Mocha)"
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:39
+#: lib/akrasia_web/components/layouts.ex:40
 #: lib/akrasia_web/live/weighing_diagram_live.ex:120
 #, elixir-autogen, elixir-format
 msgid "Diagram"
@@ -173,7 +173,7 @@ msgstr ""
 msgid "If your email is in our system, you will receive instructions for logging in shortly."
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:70
+#: lib/akrasia_web/components/layouts.ex:72
 #, elixir-autogen, elixir-format
 msgid "Imprint"
 msgstr ""
@@ -188,17 +188,17 @@ msgstr ""
 msgid "Keep me logged in on this device"
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:142
+#: lib/akrasia_web/components/layouts.ex:144
 #, elixir-autogen, elixir-format
 msgid "Light (Latte)"
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:150
+#: lib/akrasia_web/components/layouts.ex:152
 #, elixir-autogen, elixir-format
 msgid "Like the system"
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:53
+#: lib/akrasia_web/components/layouts.ex:54
 #: lib/akrasia_web/controllers/page_html/home.html.heex:20
 #: lib/akrasia_web/live/user_live/confirmation.ex:50
 #: lib/akrasia_web/live/user_live/login.ex:19
@@ -232,7 +232,7 @@ msgstr ""
 msgid "Log me in only this time"
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:48
+#: lib/akrasia_web/components/layouts.ex:49
 #, elixir-autogen, elixir-format
 msgid "Log out"
 msgstr ""
@@ -259,7 +259,7 @@ msgstr ""
 msgid "Manage your account email address and password settings"
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:38
+#: lib/akrasia_web/components/layouts.ex:39
 #: lib/akrasia_web/live/my_weighing_live/index.ex:20
 #: lib/akrasia_web/live/my_weighing_live/index.ex:101
 #, elixir-autogen, elixir-format
@@ -287,12 +287,12 @@ msgstr ""
 msgid "Password updated successfully!"
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:71
+#: lib/akrasia_web/components/layouts.ex:73
 #, elixir-autogen, elixir-format
 msgid "Privacy"
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:44
+#: lib/akrasia_web/components/layouts.ex:45
 #: lib/akrasia_web/live/user_live/profile.ex:20
 #: lib/akrasia_web/live/weighing_diagram_live.ex:30
 #, elixir-autogen, elixir-format
@@ -309,7 +309,7 @@ msgstr ""
 msgid "Public: other users can compare their BMI with mine"
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:52
+#: lib/akrasia_web/components/layouts.ex:53
 #: lib/akrasia_web/controllers/page_html/home.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "Register"
@@ -343,7 +343,7 @@ msgstr ""
 msgid "Sign up"
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:113
+#: lib/akrasia_web/components/layouts.ex:115
 #, elixir-autogen, elixir-format
 msgid "Something went wrong!"
 msgstr ""
@@ -358,7 +358,7 @@ msgstr ""
 msgid "The link is invalid or it has expired."
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:137
+#: lib/akrasia_web/components/layouts.ex:139
 #, elixir-autogen, elixir-format
 msgid "Theme"
 msgstr ""
@@ -394,7 +394,7 @@ msgstr ""
 msgid "Watch your Body Mass Index and be more consistent by publishing your status and comparing it with friends and acquaintances!"
 msgstr ""
 
-#: lib/akrasia_web/components/layouts.ex:98
+#: lib/akrasia_web/components/layouts.ex:100
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr ""
@@ -581,4 +581,9 @@ msgstr ""
 #: lib/akrasia_web/controllers/user_session_controller.ex:44
 #, elixir-autogen, elixir-format
 msgid "Too many failed login attempts. Please try again in a few minutes."
+msgstr ""
+
+#: lib/akrasia_web/components/layouts.ex:186
+#, elixir-autogen, elixir-format
+msgid "Language"
 msgstr ""
