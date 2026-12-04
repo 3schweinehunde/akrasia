@@ -1,8 +1,9 @@
 import Config
 
-# Prod runs like pan: `mix phx.server` behind nginx (TLS there), with a pid
-# file. Akrasia.Repo and the endpoint's secret_key_base are env-var driven,
-# see config/runtime.exs.
+# Prod runs like pan: a release (`bin/akrasia start`) from a systemd unit,
+# behind nginx (TLS there), with a pid file. Akrasia.Repo, the endpoint's
+# secret_key_base and the mailer password are env-var driven, see
+# config/runtime.exs.
 
 config :akrasia, AkrasiaWeb.Endpoint,
   # IPv6 any address (dual stack), as before with Cowboy's :inet6

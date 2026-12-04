@@ -24,9 +24,6 @@ otherwise.
 
 ## 2. Small fixes
 
-- **#72 Wrong comment in `config/prod.exs`** (finding 2026-12-04): it says
-  prod runs with `mix phx.server`, but prod runs a release
-  (`bin/akrasia start`).
 - **#73 A failed mail send is invisible** (finding 2026-12-04): the
   callers of `UserNotifier` ignore `Mailer.deliver`'s result, so the page
   says "you will receive instructions" and nothing is logged. Found when
