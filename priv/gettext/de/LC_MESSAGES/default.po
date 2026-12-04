@@ -11,7 +11,7 @@ msgstr ""
 "Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/akrasia_web/live/user_live/settings.ex:127
+#: lib/akrasia_web/live/user_live/settings.ex:128
 #, elixir-autogen, elixir-format
 msgid "A link to confirm your email change has been sent to the new address."
 msgstr "Ein Link zur Bestätigung wurde an die neue E-Mail-Adresse gesendet."
@@ -27,7 +27,7 @@ msgid "Account settings"
 msgstr "Kontoeinstellungen"
 
 #: lib/akrasia_web/components/core_components.ex:377
-#: lib/akrasia_web/live/my_weighing_live/index.ex:46
+#: lib/akrasia_web/live/my_weighing_live/index.ex:47
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr "Aktionen"
@@ -42,7 +42,7 @@ msgstr "Admin"
 msgid "Already registered?"
 msgstr "Schon registriert?"
 
-#: lib/akrasia_web/live/user_live/registration.ex:143
+#: lib/akrasia_web/live/user_live/registration.ex:153
 #, elixir-autogen, elixir-format
 msgid "An email was sent to %{email}, please access it to confirm your account."
 msgstr "Eine E-Mail wurde an %{email} gesendet. Bitte öffnen Sie sie, um Ihr Konto zu bestätigen."
@@ -83,7 +83,7 @@ msgstr "Bestätigen und angemeldet bleiben"
 msgid "Confirm new password"
 msgstr "Neues Passwort bestätigen"
 
-#: lib/akrasia/accounts/user_notifier.ex:78
+#: lib/akrasia/accounts/user_notifier.ex:87
 #, elixir-autogen, elixir-format
 msgid "Confirmation instructions"
 msgstr "Bestätigen Sie Ihr Konto"
@@ -110,7 +110,7 @@ msgid "Dark (Mocha)"
 msgstr "Dunkel (Mocha)"
 
 #: lib/akrasia_web/components/layouts.ex:40
-#: lib/akrasia_web/live/weighing_diagram_live.ex:120
+#: lib/akrasia_web/live/weighing_diagram_live.ex:122
 #, elixir-autogen, elixir-format
 msgid "Diagram"
 msgstr "Diagramm"
@@ -153,22 +153,22 @@ msgstr "E-Mail-Adresse erfolgreich geändert."
 msgid "Height (cm)"
 msgstr "Größe (cm)"
 
-#: lib/akrasia/accounts/user_notifier.ex:29
+#: lib/akrasia/accounts/user_notifier.ex:38
 #, elixir-autogen, elixir-format
 msgid "Hi %{email},\n\nYou can change your email by visiting the URL below:\n\n%{url}\n\nIf you didn't request this change, please ignore this.\n"
 msgstr "Hallo %{email},\n\nSie können Ihre E-Mail-Adresse über diesen Link ändern:\n\n%{url}\n\nFalls Sie diese Änderung nicht angefordert haben, ignorieren Sie diese E-Mail bitte.\n"
 
-#: lib/akrasia/accounts/user_notifier.ex:79
+#: lib/akrasia/accounts/user_notifier.ex:88
 #, elixir-autogen, elixir-format
 msgid "Hi %{email},\n\nYou can confirm your account by visiting the URL below:\n\n%{url}\n\nIf you didn't create an account with us, please ignore this.\n"
 msgstr "Hallo %{email},\n\nSie können Ihr Konto über diesen Link bestätigen:\n\n%{url}\n\nFalls Sie bei uns kein Konto angelegt haben, ignorieren Sie diese E-Mail bitte.\n"
 
-#: lib/akrasia/accounts/user_notifier.ex:59
+#: lib/akrasia/accounts/user_notifier.ex:68
 #, elixir-autogen, elixir-format
 msgid "Hi %{email},\n\nYou can log into your account by visiting the URL below:\n\n%{url}\n\nIf you didn't request this email, please ignore this.\n"
 msgstr "Hallo %{email},\n\nSie können sich über diesen Link anmelden:\n\n%{url}\n\nFalls Sie diese E-Mail nicht angefordert haben, ignorieren Sie sie bitte.\n"
 
-#: lib/akrasia_web/live/user_live/login.ex:131
+#: lib/akrasia_web/live/user_live/login.ex:133
 #, elixir-autogen, elixir-format
 msgid "If your email is in our system, you will receive instructions for logging in shortly."
 msgstr "Falls Ihre E-Mail-Adresse bei uns registriert ist, erhalten Sie in Kürze einen Link zur Anmeldung."
@@ -212,7 +212,7 @@ msgstr "Anmelden"
 msgid "Log in and stay logged in"
 msgstr "Anmelden und angemeldet bleiben"
 
-#: lib/akrasia/accounts/user_notifier.ex:58
+#: lib/akrasia/accounts/user_notifier.ex:67
 #, elixir-autogen, elixir-format
 msgid "Log in instructions"
 msgstr "Ihr Anmeldelink"
@@ -260,8 +260,8 @@ msgid "Manage your account email address and password settings"
 msgstr "E-Mail-Adresse und Passwort Ihres Kontos verwalten"
 
 #: lib/akrasia_web/components/layouts.ex:39
-#: lib/akrasia_web/live/my_weighing_live/index.ex:20
-#: lib/akrasia_web/live/my_weighing_live/index.ex:101
+#: lib/akrasia_web/live/my_weighing_live/index.ex:21
+#: lib/akrasia_web/live/my_weighing_live/index.ex:102
 #, elixir-autogen, elixir-format
 msgid "My Weighings"
 msgstr "Meine Wägungen"
@@ -294,7 +294,7 @@ msgstr "Datenschutz"
 
 #: lib/akrasia_web/components/layouts.ex:45
 #: lib/akrasia_web/live/user_live/profile.ex:20
-#: lib/akrasia_web/live/weighing_diagram_live.ex:30
+#: lib/akrasia_web/live/weighing_diagram_live.ex:31
 #, elixir-autogen, elixir-format
 msgid "Profile"
 msgstr "Profil"
@@ -333,7 +333,7 @@ msgstr "Profil speichern"
 #: lib/akrasia_web/live/my_weighing_live/form.ex:40
 #: lib/akrasia_web/live/user_live/profile.ex:51
 #: lib/akrasia_web/live/user_live/settings.ex:64
-#: lib/akrasia_web/live/weighing_diagram_live.ex:100
+#: lib/akrasia_web/live/weighing_diagram_live.ex:102
 #, elixir-autogen, elixir-format
 msgid "Saving..."
 msgstr "Wird gespeichert …"
@@ -373,13 +373,13 @@ msgstr "Tipp: Wenn Sie lieber ein Passwort verwenden, können Sie es in den Kont
 msgid "To your diagram"
 msgstr "Zu Ihrem Diagramm"
 
-#: lib/akrasia_web/live/user_live/login.ex:145
+#: lib/akrasia_web/live/user_live/login.ex:147
 #: lib/akrasia_web/live/user_live/registration.ex:108
 #, elixir-autogen, elixir-format
 msgid "Too many requests. Please try again in a few minutes."
 msgstr "Zu viele Anfragen. Bitte versuchen Sie es in einigen Minuten erneut."
 
-#: lib/akrasia/accounts/user_notifier.ex:28
+#: lib/akrasia/accounts/user_notifier.ex:37
 #, elixir-autogen, elixir-format
 msgid "Update email instructions"
 msgstr "Ändern Ihrer E-Mail-Adresse"
@@ -446,7 +446,7 @@ msgstr "schließen"
 msgid "or"
 msgstr "oder"
 
-#: lib/akrasia_web/live/my_weighing_live/index.ex:89
+#: lib/akrasia_web/live/my_weighing_live/index.ex:90
 #, elixir-autogen, elixir-format
 msgid "Abdominal girth (cm)"
 msgstr "Bauchumfang (cm)"
@@ -456,12 +456,12 @@ msgstr "Bauchumfang (cm)"
 msgid "Abdominal girth (cm, optional)"
 msgstr "Bauchumfang (cm, optional)"
 
-#: lib/akrasia_web/live/my_weighing_live/index.ex:61
+#: lib/akrasia_web/live/my_weighing_live/index.ex:62
 #, elixir-autogen, elixir-format
 msgid "Are you sure?"
 msgstr "Sind Sie sicher?"
 
-#: lib/akrasia_web/live/my_weighing_live/index.ex:90
+#: lib/akrasia_web/live/my_weighing_live/index.ex:91
 #, elixir-autogen, elixir-format
 msgid "Body fat (%)"
 msgstr "Körperfett (%)"
@@ -476,24 +476,24 @@ msgstr "Körperfett (%, optional)"
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: lib/akrasia_web/live/weighing_diagram_live.ex:56
+#: lib/akrasia_web/live/weighing_diagram_live.ex:58
 #, elixir-autogen, elixir-format
 msgid "Compare to"
 msgstr "Vergleichen mit"
 
 #: lib/akrasia_web/live/my_weighing_live/form.ex:19
-#: lib/akrasia_web/live/my_weighing_live/index.ex:87
-#: lib/akrasia_web/live/weighing_diagram_live.ex:92
+#: lib/akrasia_web/live/my_weighing_live/index.ex:88
+#: lib/akrasia_web/live/weighing_diagram_live.ex:94
 #, elixir-autogen, elixir-format
 msgid "Date"
 msgstr "Datum"
 
-#: lib/akrasia_web/live/my_weighing_live/index.ex:64
+#: lib/akrasia_web/live/my_weighing_live/index.ex:65
 #, elixir-autogen, elixir-format
 msgid "Delete"
 msgstr "Löschen"
 
-#: lib/akrasia_web/live/my_weighing_live/index.ex:57
+#: lib/akrasia_web/live/my_weighing_live/index.ex:58
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr "Bearbeiten"
@@ -503,50 +503,50 @@ msgstr "Bearbeiten"
 msgid "Edit weighing"
 msgstr "Wägung bearbeiten"
 
-#: lib/akrasia_web/live/weighing_diagram_live.ex:28
+#: lib/akrasia_web/live/weighing_diagram_live.ex:29
 #, elixir-autogen, elixir-format
 msgid "Enter your height in your profile to see your BMI."
 msgstr "Tragen Sie Ihre Größe im Profil ein, um Ihren BMI zu sehen."
 
-#: lib/akrasia_web/live/weighing_diagram_live.ex:80
+#: lib/akrasia_web/live/weighing_diagram_live.ex:82
 #, elixir-autogen, elixir-format
 msgid "Last weighing"
 msgstr "Letzte Wägung"
 
 #: lib/akrasia_web/live/my_weighing_live/form.ex:60
-#: lib/akrasia_web/live/my_weighing_live/index.ex:23
-#: lib/akrasia_web/live/weighing_diagram_live.ex:85
+#: lib/akrasia_web/live/my_weighing_live/index.ex:24
+#: lib/akrasia_web/live/weighing_diagram_live.ex:87
 #, elixir-autogen, elixir-format
 msgid "New weighing"
 msgstr "Neue Wägung"
 
-#: lib/akrasia_web/live/my_weighing_live/index.ex:29
+#: lib/akrasia_web/live/my_weighing_live/index.ex:30
 #, elixir-autogen, elixir-format
 msgid "No weighings yet."
 msgstr "Noch keine Wägungen."
 
-#: lib/akrasia_web/live/weighing_diagram_live.ex:36
+#: lib/akrasia_web/live/weighing_diagram_live.ex:37
 #, elixir-autogen, elixir-format
 msgid "No weighings yet. Enter your first weighing to start your diagram."
 msgstr "Noch keine Wägungen. Tragen Sie Ihre erste Wägung ein, um Ihr Diagramm zu beginnen."
 
-#: lib/akrasia_web/live/weighing_diagram_live.ex:73
+#: lib/akrasia_web/live/weighing_diagram_live.ex:75
 #, elixir-autogen, elixir-format
 msgid "Nobody"
 msgstr "Niemandem"
 
-#: lib/akrasia_web/live/weighing_diagram_live.ex:58
+#: lib/akrasia_web/live/weighing_diagram_live.ex:60
 #, elixir-autogen, elixir-format
 msgid "Nobody has made their profile public yet."
 msgstr "Bisher hat niemand ein öffentliches Profil."
 
 #: lib/akrasia_web/live/my_weighing_live/form.ex:41
-#: lib/akrasia_web/live/weighing_diagram_live.ex:101
+#: lib/akrasia_web/live/weighing_diagram_live.ex:103
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr "Speichern"
 
-#: lib/akrasia_web/live/weighing_diagram_live.ex:48
+#: lib/akrasia_web/live/weighing_diagram_live.ex:49
 #, elixir-autogen, elixir-format
 msgid "Target BMI"
 msgstr "Ziel-BMI"
@@ -556,12 +556,12 @@ msgstr "Ziel-BMI"
 msgid "Weighing created."
 msgstr "Wägung angelegt."
 
-#: lib/akrasia_web/live/my_weighing_live/index.ex:124
+#: lib/akrasia_web/live/my_weighing_live/index.ex:125
 #, elixir-autogen, elixir-format
 msgid "Weighing deleted."
 msgstr "Wägung gelöscht."
 
-#: lib/akrasia_web/live/weighing_diagram_live.ex:174
+#: lib/akrasia_web/live/weighing_diagram_live.ex:176
 #, elixir-autogen, elixir-format
 msgid "Weighing saved."
 msgstr "Wägung gespeichert."
@@ -572,8 +572,8 @@ msgid "Weighing updated."
 msgstr "Wägung aktualisiert."
 
 #: lib/akrasia_web/live/my_weighing_live/form.ex:23
-#: lib/akrasia_web/live/my_weighing_live/index.ex:88
-#: lib/akrasia_web/live/weighing_diagram_live.ex:96
+#: lib/akrasia_web/live/my_weighing_live/index.ex:89
+#: lib/akrasia_web/live/weighing_diagram_live.ex:98
 #, elixir-autogen, elixir-format
 msgid "Weight (kg)"
 msgstr "Gewicht (kg)"
@@ -587,3 +587,13 @@ msgstr "Zu viele fehlgeschlagene Anmeldeversuche. Bitte versuchen Sie es in eini
 #, elixir-autogen, elixir-format
 msgid "Language"
 msgstr "Sprache"
+
+#: lib/akrasia_web/live/user_live/settings.ex:134
+#, elixir-autogen, elixir-format
+msgid "The email could not be sent. Please try again later."
+msgstr "Die E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es später noch einmal."
+
+#: lib/akrasia_web/live/user_live/registration.ex:136
+#, elixir-autogen, elixir-format
+msgid "Your account was created, but the email could not be sent. Please request a login link here later."
+msgstr "Ihr Konto wurde angelegt, aber die E-Mail konnte nicht gesendet werden. Bitte fordern Sie hier später einen Anmeldelink an."

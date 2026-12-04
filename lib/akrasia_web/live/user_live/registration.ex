@@ -122,13 +122,23 @@ defmodule AkrasiaWeb.UserLive.Registration do
   defp register(socket, user_params) do
     case Accounts.register_user(Map.put(user_params, "locale", socket.assigns.locale)) do
       {:ok, user} ->
-        {:ok, _} =
-          Accounts.deliver_login_instructions(
-            user,
-            &url(~p"/users/log-in/#{&1}")
-          )
+        case Accounts.deliver_login_instructions(user, &url(~p"/users/log-in/#{&1}")) do
+          {:ok, _email} ->
+            {:noreply, pretend_success(socket, user_params)}
 
-        {:noreply, pretend_success(socket, user_params)}
+          # logged by UserNotifier (#73); the account exists, a new link can
+          # be requested on the login page
+          {:error, _reason} ->
+            {:noreply,
+             socket
+             |> put_flash(
+               :error,
+               gettext(
+                 "Your account was created, but the email could not be sent. Please request a login link here later."
+               )
+             )
+             |> push_navigate(to: ~p"/users/log-in")}
+        end
 
       {:error, %Ecto.Changeset{} = changeset} ->
         {:noreply, assign_form(socket, changeset)}

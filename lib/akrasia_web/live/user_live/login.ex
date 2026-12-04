@@ -120,6 +120,8 @@ defmodule AkrasiaWeb.UserLive.Login do
   def handle_event("submit_magic", %{"user" => %{"email" => email}}, socket) do
     case RateLimit.mail_request(socket.assigns.client_ip) do
       :ok ->
+        # a failed send is logged by UserNotifier (#73); the answer stays the
+        # same, so it doesn't disclose whether the email has an account
         if user = Accounts.get_user_by_email(email) do
           Accounts.deliver_login_instructions(
             user,

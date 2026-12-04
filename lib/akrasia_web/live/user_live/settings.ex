@@ -118,14 +118,22 @@ defmodule AkrasiaWeb.UserLive.Settings do
 
     case Accounts.change_user_email(user, user_params) do
       %{valid?: true} = changeset ->
-        Accounts.deliver_user_update_email_instructions(
-          Ecto.Changeset.apply_action!(changeset, :insert),
-          user.email,
-          &url(~p"/users/settings/confirm-email/#{&1}")
-        )
+        case Accounts.deliver_user_update_email_instructions(
+               Ecto.Changeset.apply_action!(changeset, :insert),
+               user.email,
+               &url(~p"/users/settings/confirm-email/#{&1}")
+             ) do
+          {:ok, _email} ->
+            info =
+              gettext("A link to confirm your email change has been sent to the new address.")
 
-        info = gettext("A link to confirm your email change has been sent to the new address.")
-        {:noreply, socket |> put_flash(:info, info)}
+            {:noreply, socket |> put_flash(:info, info)}
+
+          # logged by UserNotifier (#73)
+          {:error, _reason} ->
+            error = gettext("The email could not be sent. Please try again later.")
+            {:noreply, socket |> put_flash(:error, error)}
+        end
 
       changeset ->
         {:noreply, assign(socket, :email_form, to_form(changeset, action: :insert))}

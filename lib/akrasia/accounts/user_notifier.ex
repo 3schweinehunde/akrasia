@@ -5,7 +5,11 @@ defmodule Akrasia.Accounts.UserNotifier do
   alias Akrasia.Accounts.User
   alias Akrasia.Mailer
 
-  # Delivers the email using the application mailer.
+  require Logger
+
+  # Delivers the email using the application mailer. A failure is logged as
+  # an error, so it arrives as an error mail (Akrasia.ExceptionNotification,
+  # #73); the callers decide what the person sees.
   defp deliver(recipient, subject, body) do
     email =
       new()
@@ -14,8 +18,13 @@ defmodule Akrasia.Accounts.UserNotifier do
       |> subject(subject)
       |> text_body(body)
 
-    with {:ok, _metadata} <- Mailer.deliver(email) do
-      {:ok, email}
+    case Mailer.deliver(email) do
+      {:ok, _metadata} ->
+        {:ok, email}
+
+      {:error, reason} = error ->
+        Logger.error("Mail to #{recipient} (#{subject}) could not be sent: #{inspect(reason)}")
+        error
     end
   end
 
