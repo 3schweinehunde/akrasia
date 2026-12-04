@@ -180,6 +180,44 @@ defmodule AkrasiaWeb.LocaleTest do
     end
   end
 
+  describe "German (#28 step 2)" do
+    setup %{conn: conn} do
+      %{conn: put_req_cookie(conn, "locale", "de")}
+    end
+
+    test "pages are translated", %{conn: conn} do
+      html = conn |> get(~p"/") |> html_response(200)
+
+      assert html =~ "BMI-Monitor"
+      assert html =~ "Registrieren"
+    end
+
+    test "validation errors are translated, our own ones too", %{conn: conn} do
+      {:ok, lv, _html} = live(conn, ~p"/users/register")
+
+      html =
+        lv
+        |> element("#registration_form")
+        |> render_change(user: %{"email" => "with spaces", "name" => ""})
+
+      assert html =~ "muss ein @-Zeichen enthalten"
+      assert html =~ "darf nicht leer sein"
+    end
+
+    test "mails go out in the page language (#82)", %{conn: conn} do
+      user = user_fixture()
+      {:ok, lv, _html} = live(conn, ~p"/users/log-in")
+
+      lv
+      |> form("#login_form_magic", user: %{email: user.email})
+      |> render_submit()
+
+      # user_fixture's own confirmation mail (English) comes first
+      assert_received {:email, %{subject: "Ihr Anmeldelink", text_body: body}}
+      assert body =~ "Sie können sich über diesen Link anmelden"
+    end
+  end
+
   defp set_locale(user, locale) do
     {:ok, user} = Accounts.update_user_locale(user, locale)
     user
