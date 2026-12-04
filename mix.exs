@@ -154,7 +154,14 @@ defmodule Akrasia.MixProject do
         "esbuild akrasia --minify",
         "phx.digest"
       ],
-      precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"]
+      # also the JavaScript tests (vitest, assets/js/*.test.js, #16, #71)
+      precommit: [
+        "compile --warnings-as-errors",
+        "deps.unlock --unused",
+        "format",
+        "test",
+        "cmd npm test --prefix assets"
+      ]
     ]
   end
 end

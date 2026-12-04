@@ -17,8 +17,6 @@ Deployment: it is fine to deploy only after sections 1 and 2 are done and
 leave prod not running until then. akrasia is in light use (13 weighings
 since June 2026); the user has informed the users, and the plan stays (#53).
 
-- **#16 The chart hook has no automated test** (`assets/js/bmi_chart.js`);
-  the rest of the app has tests, including the admin (3d).
 - **#50 Switch from `master` to `main`**, like pan. Done last, after
   everything else in this section.
   State on 2026-11-15: no `main` exists anywhere yet. The remotes are `code`,

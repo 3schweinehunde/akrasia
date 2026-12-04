@@ -11,7 +11,7 @@ of private people into these files. Keep everything above `<!-- usage-rules-star
 ## Working with the user
 
 - **Number** findings, options and open items, and keep the numbering going across sessions.
-  **Next new number: #71.** Update it here when you use new numbers. The user steers by
+  **Next new number: #72.** Update it here when you use new numbers. The user steers by
   number ("go with 3", "close #5").
 - While the user is "still exploring", only investigate and answer. Edit the backlog or the
   code only on an explicit request. Go step by step; the user prefers manual over automatic.
@@ -90,7 +90,9 @@ project (generate one in the scratchpad as reference when needed) and on pan.
 mix setup                 # deps.get, ecto.setup, npm install, assets.setup/build
 mix phx.server            # dev on :4000 (esbuild + tailwind watchers)
 mix test                  # creates and migrates the test DB first
-mix precommit             # compile --warnings-as-errors, deps.unlock --unused, format, test
+mix precommit             # compile --warnings-as-errors, deps.unlock --unused, format, test,
+                          # npm test (#71)
+cd assets && npm test     # vitest + jsdom, assets/js/*.test.js; ECharts is mocked (#16)
 mix credo --strict
 mix sobelow               # reports nothing; any output is new and needs a look
 mix usage_rules.sync      # after adding a dep with usage rules (list in mix.exs)
