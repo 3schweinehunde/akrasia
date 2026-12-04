@@ -40,4 +40,25 @@ if config_env() == :prod do
       """
 
   config :akrasia, AkrasiaWeb.Endpoint, secret_key_base: secret_key_base
+
+  # Mail goes through pan's relay with pan's account (#74), SMTPS on 465;
+  # the server has no SMTP server of its own on port 25. The relay must
+  # allow the account to send as noreply@akrasia.informatom.com (#75).
+  # Certificate verification is off, as in pan (#76).
+  mailer_password =
+    System.get_env("AKRASIA_MAILER_PASSWORD") ||
+      raise "environment variable AKRASIA_MAILER_PASSWORD is missing"
+
+  config :akrasia, Akrasia.Mailer,
+    adapter: Swoosh.Adapters.SMTP,
+    relay: System.get_env("AKRASIA_MAILER_RELAY", "box.mittenin.at"),
+    username: System.get_env("AKRASIA_MAILER_USERNAME", "robot@informatom.com"),
+    password: mailer_password,
+    ssl: true,
+    sockopts: [verify: :verify_none],
+    tls: :never,
+    auth: :always,
+    port: 465,
+    retries: 0,
+    no_mx_lookups: true
 end

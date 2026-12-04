@@ -11,7 +11,7 @@ of private people into these files. Keep everything above `<!-- usage-rules-star
 ## Working with the user
 
 - **Number** findings, options and open items, and keep the numbering going across sessions.
-  **Next new number: #72.** Update it here when you use new numbers. The user steers by
+  **Next new number: #77.** Update it here when you use new numbers. The user steers by
   number ("go with 3", "close #5").
 - While the user is "still exploring", only investigate and answer. Edit the backlog or the
   code only on an explicit request. Go step by step; the user prefers manual over automatic.
@@ -111,10 +111,17 @@ reach, psql or Tidewave (user, 2026-12-04; unlike pan, Tidewave isn't required).
 "NO FILE" in `mix ecto.migrations` and is left as it is (#54).
 `users_id_seq` was behind `max(users.id)` on prod (4 vs. 9, probably since the 2021 import),
 so sign-ups failed with a `users_pkey` error; fixed by migration `20261115220000` (#61).
-Prod is deployed and run the same way as pan, with Erlang and Elixir installed via asdf
-(`.tool-versions`); use pan's setup as the model. Prod reads `DATABASE_URL` and
-`SECRET_KEY_BASE` from the environment (`config/runtime.exs`, the same variables as before
-#17) and listens on port 9999 (IPv6).
+Prod is deployed and run the same way as pan, with Erlang and Elixir from asdf
+(`.tool-versions`; asdf 0.18 installed for the app's user, since 2026-12-04); use pan's
+setup as the model. It runs as a release (`bin/akrasia start`) from a systemd unit and
+listens on port 9999 (IPv6) behind nginx. `config/runtime.exs` reads `DATABASE_URL` and
+`SECRET_KEY_BASE` (and `AKRASIA_MAILER_PASSWORD`) at every start, from an env file outside
+the checkout that the unit loads (`EnvironmentFile=`, like pan; template and path in
+[prod.env.example](prod.env.example)). In the unit file itself a `%` would have to be
+written as `%%` (systemd specifiers); in the env file it doesn't. Before #17
+they came from `config/prod.secret.exs`, baked in at build time, so broken lines in the
+unit went unnoticed until the first deploy after #17 (2026-12-04: 502, then `journalctl -u`
+showed "DATABASE_URL is missing"; `systemd-analyze verify <unit>` finds such lines).
 
 ## Layout
 
@@ -166,8 +173,11 @@ Prod is deployed and run the same way as pan, with Erlang and Elixir installed v
   through `push_event` ("user-series", "comparator-series"). It opens with the full
   history (user's wish), a zoom slider below; colors come from the DaisyUI theme
   variables and follow theme changes.
-- Mails come from `noreply@akrasia.informatom.com`; in prod through the local MTA
-  (localhost:25), in dev into `/dev/mailbox`.
+- Mails come from `noreply@akrasia.informatom.com`; in dev into `/dev/mailbox`. In prod
+  through pan's mail relay with pan's account (SMTPS 465, `config/runtime.exs`, #74),
+  password from `AKRASIA_MAILER_PASSWORD` in the env file. The server has no SMTP server on port
+  25 (only sSMTP, send-only), so the `localhost:25` config that had been there since
+  2021 sent nothing (found 2026-12-04). A failed send is silent: the callers ignore `deliver`'s result (#73).
 - Fonts (Ubuntu) are checked in under `priv/static/fonts`.
 
 ## Conventions

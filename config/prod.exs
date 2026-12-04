@@ -28,14 +28,7 @@ config :akrasia, :children, [
   {PidFile.Worker, file: "akrasia.pid"}
 ]
 
-# Mail through the local MTA, as before with Bamboo
-config :akrasia, Akrasia.Mailer,
-  adapter: Swoosh.Adapters.SMTP,
-  relay: "localhost",
-  port: 25,
-  tls: :if_available,
-  auth: :never,
-  retries: 1
+# Akrasia.Mailer (SMTP relay with login) is configured in config/runtime.exs
 
 # The SMTP adapter needs no API client
 config :swoosh, :api_client, false
