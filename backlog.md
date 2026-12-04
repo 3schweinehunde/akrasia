@@ -10,10 +10,3 @@ section. All decisions below were made by the user on 2026-11-15 unless marked
 otherwise.
 
 ---
-
-## 1. Small fixes
-
-- **#100 Users can delete their account** (user, 2026-12-04): today only an
-  admin can (Backpex, the weighings go with it, #39), and the privacy page
-  says "write us an email". How it should work is open. Update the privacy
-  page's "Storage Periods" when it's built.

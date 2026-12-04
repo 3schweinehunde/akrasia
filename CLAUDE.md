@@ -11,7 +11,7 @@ of private people into these files. Keep everything above `<!-- usage-rules-star
 ## Working with the user
 
 - **Number** findings, options and open items, and keep the numbering going across sessions.
-  **Next new number: #105.** Update it here when you use new numbers. The user steers by
+  **Next new number: #110.** Update it here when you use new numbers. The user steers by
   number ("go with 3", "close #5").
 - While the user is "still exploring", only investigate and answer. Edit the backlog or the
   code only on an explicit request. Go step by step; the user prefers manual over automatic.
@@ -166,7 +166,7 @@ showed "DATABASE_URL is missing"; `systemd-analyze verify <unit>` finds such lin
   (`WeighingDiagramLive`, the main page; login redirects here), `/weighings`
   (`MyWeighingLive.Index`, sorting by a fixed column list, paging), `/weighings/new` and
   `/weighings/:id/edit` (`MyWeighingLive.Form`), `/users/profile` (`UserLive.Profile`, no
-  sudo mode), `/users/settings` (email and password, needs sudo mode).
+  sudo mode), `/users/settings` (email, password and deleting the account, #100; needs sudo mode).
 - Admin (Backpex 0.24, #46, English only via `on_mount {AkrasiaWeb.Locale, :english}`,
   #81): `/admin/users` (`Admin.UserLive`) and `/admin/weighings` (`Admin.WeighingLive`), layout `layouts/admin.html.heex` (Backpex app
   shell with our links, theme toggle and log out). The `/admin` scope runs through the
