@@ -42,7 +42,7 @@ defmodule AkrasiaWeb.UserLive.ProfileTest do
       assert html =~ "must be greater than 50"
     end
 
-    test "does not need sudo mode", %{conn: conn} do
+    test "does not need sudo mode" do
       # logged in long ago: settings would ask to re-authenticate
       conn =
         log_in_user(build_conn(), Akrasia.AccountsFixtures.user_fixture(),
