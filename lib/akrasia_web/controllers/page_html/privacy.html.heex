@@ -78,6 +78,12 @@
     can log in as you or change your email address during that time, so please do not forward
     these emails.</p>
 
+    <p>If an email cannot be delivered, for example because the address does not exist, our mail
+    server returns a delivery report to a mailbox of ours. It contains the original message. If an
+    email cannot be sent at all, we note the recipient address and the subject in the log of the
+    application server (see Logging) and receive them in an internal error message by email, to be
+    able to find problems. All of this is only accessible to the operator of Akrasia.</p>
+
     <h2 class="text-2xl pt-4">Cookies and Local Storage</h2>
 
     <p>Akrasia uses a cookie to identify your session. It is called _akrasia_key and signed
