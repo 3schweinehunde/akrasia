@@ -108,6 +108,15 @@ defmodule Akrasia.Accounts do
     |> Repo.update()
   end
 
+  @doc """
+  Saves the interface language a user chose in the EN/DE switcher.
+  """
+  def update_user_locale(user, locale) do
+    user
+    |> User.locale_changeset(%{locale: locale})
+    |> Repo.update()
+  end
+
   ## Settings
 
   @doc """

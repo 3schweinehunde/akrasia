@@ -18,20 +18,35 @@ defmodule Akrasia.Accounts.User do
     field :target, :decimal
     # set by admins only (Backpex), never cast from user input
     field :admin, :boolean, default: false
+    # interface language, "en" or "de"; nil = not chosen yet (#28, #79)
+    field :locale, :string
 
     timestamps()
   end
 
   @doc """
-  A user changeset for registering: email and name.
+  A user changeset for registering: email, name and the locale (the page
+  language at sign-up, set by the registration page, #79).
 
   Takes the same options as `email_changeset/3`.
   """
   def registration_changeset(user, attrs, opts \\ []) do
     user
     |> email_changeset(attrs, opts)
-    |> cast(attrs, [:name])
+    |> cast(attrs, [:name, :locale])
     |> validate_name()
+    |> validate_inclusion(:locale, AkrasiaWeb.Locale.locales())
+  end
+
+  @doc """
+  A user changeset for the interface language chosen in the EN/DE switcher
+  (#80).
+  """
+  def locale_changeset(user, attrs) do
+    user
+    |> cast(attrs, [:locale])
+    |> validate_required([:locale])
+    |> validate_inclusion(:locale, AkrasiaWeb.Locale.locales())
   end
 
   @doc """

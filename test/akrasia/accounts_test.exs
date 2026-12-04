@@ -85,6 +85,24 @@ defmodule Akrasia.AccountsTest do
       assert is_nil(user.confirmed_at)
       assert is_nil(user.password)
     end
+
+    test "saves a supported locale and refuses others (#79)" do
+      assert {:ok, %{locale: "de"}} = Accounts.register_user(valid_user_attributes(locale: "de"))
+
+      {:error, changeset} = Accounts.register_user(valid_user_attributes(locale: "xx"))
+      assert "is invalid" in errors_on(changeset).locale
+    end
+  end
+
+  describe "update_user_locale/2" do
+    test "saves a supported locale" do
+      assert {:ok, %{locale: "de"}} = Accounts.update_user_locale(user_fixture(), "de")
+    end
+
+    test "refuses unsupported ones" do
+      {:error, changeset} = Accounts.update_user_locale(user_fixture(), "xx")
+      assert "is invalid" in errors_on(changeset).locale
+    end
   end
 
   describe "sudo_mode?/2" do
