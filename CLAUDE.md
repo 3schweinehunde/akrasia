@@ -11,7 +11,7 @@ of private people into these files. Keep everything above `<!-- usage-rules-star
 ## Working with the user
 
 - **Number** findings, options and open items, and keep the numbering going across sessions.
-  **Next new number: #110.** Update it here when you use new numbers. The user steers by
+  **Next new number: #116.** Update it here when you use new numbers. The user steers by
   number ("go with 3", "close #5").
 - While the user is "still exploring", only investigate and answer. Edit the backlog or the
   code only on an explicit request. Go step by step; the user prefers manual over automatic.
@@ -192,8 +192,14 @@ showed "DATABASE_URL is missing"; `systemd-analyze verify <unit>` finds such lin
   through pan's mail relay with pan's account (SMTPS 465, `config/runtime.exs`, #74),
   password from `AKRASIA_MAILER_PASSWORD` in the env file. The server has no SMTP server on port
   25 (only sSMTP, send-only), so the `localhost:25` config that had been there since
-  2021 sent nothing (found 2026-12-04). A failed send is silent: the callers ignore `deliver`'s result (#73).
+  2021 sent nothing (found 2026-12-04). A failed send is logged as an error by
+  `UserNotifier` (so it arrives as an error mail); registration and the email change tell the
+  person, the login link keeps its neutral answer (#73).
 - Fonts (Ubuntu) are checked in under `priv/static/fonts`.
+- Mascot (#110): the "Schweinehund", original in `assets/mascot/schweinehund.png` (1024², white
+  background). `priv/static/images/mascot.webp` (transparent, home page and empty states) and
+  `priv/static/favicon.ico` (its head) are made from it with ImageMagick:
+  [docs/claude/mascot.md](docs/claude/mascot.md).
 
 ## Conventions
 
