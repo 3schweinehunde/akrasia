@@ -11,7 +11,7 @@ of private people into these files. Keep everything above `<!-- usage-rules-star
 ## Working with the user
 
 - **Number** findings, options and open items, and keep the numbering going across sessions.
-  **Next new number: #77.** Update it here when you use new numbers. The user steers by
+  **Next new number: #78.** Update it here when you use new numbers. The user steers by
   number ("go with 3", "close #5").
 - While the user is "still exploring", only investigate and answer. Edit the backlog or the
   code only on an explicit request. Go step by step; the user prefers manual over automatic.
@@ -143,6 +143,9 @@ showed "DATABASE_URL is missing"; `systemd-analyze verify <unit>` finds such lin
 - `Akrasia.RateLimit` (Hammer, ETS, in the children): mail-sending requests (sign-up,
   magic link) per client IP, 5 per 10 minutes. `AkrasiaWeb.ClientIP` reads `X-Real-IP` or
   the last `X-Forwarded-For` entry (endpoint `connect_info: [:peer_data, :x_headers]`).
+  Prod's nginx sets `X-Real-IP $remote_addr` (checked 2026-12-04, #58); the app's port
+  9999 listens on all interfaces but the firewall blocks it from outside (#77), so the
+  header can't be forged by going around nginx.
 - `Akrasia.Application` reads its children from `config :akrasia, :children` per
   environment, like pan; prod adds `{PidFile.Worker, file: "akrasia.pid"}`.
 

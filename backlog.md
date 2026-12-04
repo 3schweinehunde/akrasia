@@ -13,11 +13,6 @@ otherwise.
 
 ## 1. Security problems
 
-- **#58 Does nginx pass the client IP?** The rate limit (#33) reads
-  `X-Real-IP` or the last `X-Forwarded-For` entry. If akrasia's nginx sets
-  neither, all visitors share one limit (5 mails per 10 minutes). Check the
-  nginx config on the server (user) and add `proxy_set_header X-Real-IP
-  $remote_addr;` if missing.
 - **#59 Password login has no rate limit.** #33 covers only requests that
   send mails. Password guessing on `/users/log-in` is not limited
   (finding 2026-11-15, user decides).
