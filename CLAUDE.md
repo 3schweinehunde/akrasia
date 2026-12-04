@@ -11,7 +11,7 @@ of private people into these files. Keep everything above `<!-- usage-rules-star
 ## Working with the user
 
 - **Number** findings, options and open items, and keep the numbering going across sessions.
-  **Next new number: #102.** Update it here when you use new numbers. The user steers by
+  **Next new number: #105.** Update it here when you use new numbers. The user steers by
   number ("go with 3", "close #5").
 - While the user is "still exploring", only investigate and answer. Edit the backlog or the
   code only on an explicit request. Go step by step; the user prefers manual over automatic.
@@ -154,6 +154,9 @@ showed "DATABASE_URL is missing"; `systemd-analyze verify <unit>` finds such lin
   header can't be forged by going around nginx.
 - `Akrasia.Application` reads its children from `config :akrasia, :children` per
   environment, like pan; prod adds `{PidFile.Worker, file: "akrasia.pid"}`.
+  It also adds the `:logger` handlers from `config :akrasia, :logger`: in prod only
+  `Akrasia.ExceptionNotification` (#73, ported from pan), which mails every error
+  to `noreply@akrasia.informatom.com`. Errors logged from a remote console are not mailed.
 
 ### Web
 

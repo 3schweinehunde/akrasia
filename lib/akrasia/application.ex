@@ -7,6 +7,9 @@ defmodule Akrasia.Application do
 
   @impl true
   def start(_type, _args) do
+    # the error mails in prod (Akrasia.ExceptionNotification), no handlers elsewhere
+    :ok = Logger.add_handlers(:akrasia)
+
     # The children are configured per environment (config/dev.exs, test.exs,
     # prod.exs), like in pan; prod adds the pid file worker.
     children = Application.fetch_env!(:akrasia, :children)

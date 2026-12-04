@@ -37,5 +37,11 @@ config :swoosh, :api_client, false
 # Disable Swoosh Local Memory Storage
 config :swoosh, local: false
 
+# Errors are mailed to the admin (Akrasia.ExceptionNotification, #73, added
+# in Akrasia.Application)
+config :akrasia, :logger, [
+  {:handler, :exception_notification, Akrasia.ExceptionNotification, %{level: :error}}
+]
+
 # Do not print debug messages in production
 config :logger, level: :info
