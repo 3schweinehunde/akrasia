@@ -73,6 +73,9 @@ project (generate one in the scratchpad as reference when needed) and on pan.
   license from 5.0 on needs a paid OEM license for products used by others.
 - Dev tools like pan: tidewave, claude + usage_rules + igniter, credo (`.credo.exs` from
   pan), sobelow (setup still open, #52).
+- Content-Security-Policy (#70): `AkrasiaWeb.ContentSecurityPolicy` in the browser
+  pipeline, report-only in dev/test, enforced in prod. Inline scripts need
+  `nonce={@conn.assigns[:csp_nonce]}` (only the theme script in `root.html.heex` has one).
 - Surface and Alpine.js were removed on 2026-11-15 (user's decision); don't bring them back.
 
 ## Commands

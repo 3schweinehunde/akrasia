@@ -11,6 +11,7 @@ defmodule AkrasiaWeb.Router do
     plug :put_root_layout, html: {AkrasiaWeb.Layouts, :root}
     plug :protect_from_forgery
     plug :put_secure_browser_headers
+    plug AkrasiaWeb.ContentSecurityPolicy
     plug :fetch_current_scope_for_user
   end
 
@@ -34,7 +35,7 @@ defmodule AkrasiaWeb.Router do
     scope "/dev" do
       pipe_through :browser
 
-      live_dashboard "/dashboard", metrics: AkrasiaWeb.Telemetry
+      live_dashboard "/dashboard", metrics: AkrasiaWeb.Telemetry, csp_nonce_assign_key: :csp_nonce
       forward "/mailbox", Plug.Swoosh.MailboxPreview
     end
   end

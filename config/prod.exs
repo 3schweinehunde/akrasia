@@ -14,6 +14,10 @@ config :akrasia, AkrasiaWeb.Endpoint,
   check_origin: ["https://akrasia.informatom.com"],
   version: Mix.Project.config()[:version]
 
+# Enforce the Content-Security-Policy (AkrasiaWeb.ContentSecurityPolicy, #70);
+# dev and test only report violations. Revert: remove this line.
+config :akrasia, :csp_enforce, true
+
 # Supervision tree (read by Akrasia.Application, like pan)
 config :akrasia, :children, [
   AkrasiaWeb.Telemetry,

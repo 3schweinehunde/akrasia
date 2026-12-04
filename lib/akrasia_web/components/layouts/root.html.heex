@@ -6,8 +6,9 @@
     <meta name="csrf-token" content={get_csrf_token()} />
     <.live_title default="Akrasia" phx-no-format>{assigns[:page_title]}</.live_title>
     <%!-- a theme chosen in the toggle, set before the first paint; without one
-         the CSS follows prefers-color-scheme (assets/js/theme_toggle.js) --%>
-    <script>
+         the CSS follows prefers-color-scheme (assets/js/theme_toggle.js);
+         the nonce lets it pass the Content-Security-Policy (#70) --%>
+    <script nonce={@conn.assigns[:csp_nonce]}>
       try {
         var theme = localStorage.getItem("akrasia_theme");
         if (theme === "latte" || theme === "mocha") {
