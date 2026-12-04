@@ -173,8 +173,8 @@ Prod is deployed and run the same way as pan, with Erlang and Elixir installed v
 ## Conventions
 
 - Run `mix format` before committing.
-- Git remotes: `code`, `gitea` and `github` (public). Work happens on `master` until
-  the switch to `main` (#50).
+- Git remotes: `code`, `gitea` and `github` (public). Work happens on `main` (renamed
+  from `master` on 2026-12-04, #50).
 - Known bugs and cleanups are tracked in [backlog.md](backlog.md), not here.
 
 <!-- usage-rules-start -->

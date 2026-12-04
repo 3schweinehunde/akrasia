@@ -11,21 +11,7 @@ otherwise.
 
 ---
 
-## 1. Get it running
-
-Deployment: it is fine to deploy only after sections 1 and 2 are done and
-leave prod not running until then. akrasia is in light use (13 weighings
-since June 2026); the user has informed the users, and the plan stays (#53).
-
-- **#50 Switch from `master` to `main`**, like pan. Done last, after
-  everything else in this section.
-  State on 2026-11-15: no `main` exists anywhere yet. The remotes are `code`,
-  `gitea` and `github`, all with `master` at the same commit as local.
-  Steps: rename the branch, push `main` to all three remotes, set it as the
-  default branch in each remote's settings (the user), delete `master` on
-  the remotes, and point the prod deployment at `main`.
-
-## 2. Security problems
+## 1. Security problems
 
 - **#58 Does nginx pass the client IP?** The rate limit (#33) reads
   `X-Real-IP` or the last `X-Forwarded-For` entry. If akrasia's nginx sets
@@ -46,13 +32,13 @@ since June 2026); the user has informed the users, and the plan stays (#53).
   advisories found on 2026-12-04 (phoenix, phoenix_live_view, plug,
   db_connection) were fixed by patch updates.
 
-## 3. Languages
+## 2. Languages
 
 - **#28 German translations.** All UI texts are English gettext msgids since
   #17 (user: English first). Add the German translations and language
   switching like pan. Reference: `../pan/docs/claude/multilingual.md`.
 
-## 4. Elsewhere
+## 3. Elsewhere
 
 - **#31 The same bot filter for pan:** honeypot field + minimum fill-in time
   instead of the "42" question, as built in akrasia's
