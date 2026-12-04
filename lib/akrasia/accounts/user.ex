@@ -46,6 +46,22 @@ defmodule Akrasia.Accounts.User do
     |> validate_number(:target, greater_than: 20, less_than: 500)
   end
 
+  @doc """
+  The changeset of the admin pages (Backpex, #46) for creating and editing
+  users: the profile fields plus email, admin and confirmed_at. No password:
+  new users log in by magic link. The third argument is Backpex's metadata.
+  """
+  def admin_changeset(user, attrs, _metadata \\ []) do
+    user
+    |> profile_changeset(attrs)
+    |> cast(attrs, [:email, :admin, :confirmed_at])
+    # admins may save a user without changing the email, so the uniqueness
+    # check runs here instead of in validate_email/2
+    |> validate_email(validate_unique: false)
+    |> unsafe_validate_unique(:email, Akrasia.Repo)
+    |> unique_constraint(:email)
+  end
+
   defp validate_name(changeset) do
     changeset
     |> update_change(:name, &(&1 && String.trim(&1)))

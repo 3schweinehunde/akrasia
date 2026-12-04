@@ -7,6 +7,13 @@
 # General application configuration
 import Config
 
+# admin pages (#46); the error translator also handles errors whose options
+# hold lists (unsafe_validate_unique), on which Backpex's fallback crashes
+config :backpex,
+  pubsub_server: Akrasia.PubSub,
+  translator_function: {AkrasiaWeb.CoreComponents, :translate_backpex},
+  error_translator_function: {AkrasiaWeb.CoreComponents, :translate_error}
+
 config :akrasia, :scopes,
   user: [
     default: true,

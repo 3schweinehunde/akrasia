@@ -17,26 +17,20 @@ Deployment: it is fine to deploy only after sections 1 and 2 are done and
 leave prod not running until then. akrasia is in light use (13 weighings
 since June 2026); the user has informed the users, and the plan stays (#53).
 
-- **#17 Finish the stack upgrade.** Steps 1, 2, 3a (app shell), 3b (auth)
-  and 3c (weighings, diagram) are done; each step is committed separately
+- **#17 Finish the stack upgrade.** Steps 1, 2, 3a (app shell), 3b (auth),
+  3c (weighings, diagram) and 3d (Backpex admin) are done; each step is committed separately
   when the user says "commit". Still open:
-  - **3d: #46 Backpex for `/admin`** (users, weighings): list, search,
-    sorting, CRUD. Fit its layout into ours. Put every admin route behind
-    the admin checks (#5). Admin pages stay English (like pan).
   - **3e: migrations and dev tools:**
-    - #39 Deleting a user deletes their weighings (`on_delete:
-      :delete_all` on `weighings.user_id`); fixes #6, admin deletes fail
-      with `Ecto.ConstraintError` today.
     - #40 Re-add the index on `weighings.user_id` (#7).
     - #41 Drop the unused column `invitation_limit` (#15); every prod user
       has a value (9, 10, 96, 100), losing them is accepted (#56).
     - #52 Set up the dev tools like pan: tidewave, claude + usage_rules +
-      igniter (installer), sobelow (`.sobelow-conf`). `.credo.exs` exists.
+      igniter (installer), sobelow (`.sobelow-conf`). `.credo.exs` exists;
+      igniter and igniter_js are already in the deps (3d).
   - At the end: update CLAUDE.md where it still describes the old code, and
     check that `mix precommit` passes.
-- **#16 Tests for the Backpex admin** (3d), including that non-admins can't
-  reach it (#5). Writing tests is encouraged (user). The chart hook
-  (`assets/js/bmi_chart.js`) has no automated test.
+- **#16 The chart hook has no automated test** (`assets/js/bmi_chart.js`);
+  the rest of the app has tests, including the admin (3d).
 - **#50 Switch from `master` to `main`**, like pan. Done last, after
   everything else in this section.
   State on 2026-11-15: no `main` exists anywhere yet. The remotes are `code`,
@@ -47,10 +41,6 @@ since June 2026); the user has informed the users, and the plan stays (#53).
 
 ## 2. Security problems
 
-- **#5 Admin pages must check `admin` themselves.** The checks exist since
-  3b (`on_mount {UserAuth, :require_admin}`, plug `require_admin_user`,
-  tested). In 3d, put every admin route behind both, and test that a
-  non-admin can't reach them, including by live navigation.
 - **#58 Does nginx pass the client IP?** The rate limit (#33) reads
   `X-Real-IP` or the last `X-Forwarded-For` entry. If akrasia's nginx sets
   neither, all visitors share one limit (5 mails per 10 minutes). Check the

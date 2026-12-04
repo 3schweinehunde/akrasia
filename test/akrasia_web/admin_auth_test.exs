@@ -16,17 +16,11 @@ defmodule AkrasiaWeb.AdminAuthTest do
     %{conn: conn}
   end
 
-  defp admin_fixture do
-    user = user_fixture()
-    {:ok, user} = user |> Ecto.Changeset.change(admin: true) |> Akrasia.Repo.update()
-    user
-  end
-
   describe "require_admin_user/2" do
     test "lets admins pass", %{conn: conn} do
       conn =
         conn
-        |> assign(:current_scope, Scope.for_user(admin_fixture()))
+        |> assign(:current_scope, Scope.for_user(admin_user_fixture()))
         |> fetch_flash()
         |> UserAuth.require_admin_user([])
 
@@ -69,7 +63,7 @@ defmodule AkrasiaWeb.AdminAuthTest do
 
     test "continues for admins" do
       assert {:cont, _socket} =
-               UserAuth.on_mount(:require_admin, %{}, session_for(admin_fixture()), socket())
+               UserAuth.on_mount(:require_admin, %{}, session_for(admin_user_fixture()), socket())
     end
 
     test "halts for other users" do

@@ -105,6 +105,8 @@ defmodule Akrasia.MixProject do
       {:usage_rules, "~> 1.3", only: :dev},
       # codegen/installer framework, required by the claude package's installer
       {:igniter, "~> 0.8.5", only: [:dev, :test]},
+      # JavaScript codemods for igniter, needed by mix backpex.install (#46)
+      {:igniter_js, "~> 0.5.2", only: [:dev, :test]},
       # Claude Code project integration (hooks, MCP servers, usage rules)
       {:claude, "~> 0.5.3", only: [:dev, :test]},
       # code analysis

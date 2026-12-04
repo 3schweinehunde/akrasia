@@ -1,6 +1,7 @@
 defmodule AkrasiaWeb.Router do
   use AkrasiaWeb, :router
 
+  import Backpex.Router
   import AkrasiaWeb.UserAuth
 
   pipeline :browser do
@@ -55,6 +56,20 @@ defmodule AkrasiaWeb.Router do
     end
 
     post "/users/update-password", UserSessionController, :update_password
+  end
+
+  # Admin pages (Backpex, #46): the plug checks every HTTP request, the
+  # on_mount hook every LiveView mount, including live navigation (#5).
+  scope "/admin", AkrasiaWeb do
+    pipe_through [:browser, :require_authenticated_user, :require_admin_user]
+
+    backpex_routes()
+
+    live_session :admin,
+      on_mount: [{AkrasiaWeb.UserAuth, :require_admin}, Backpex.InitAssigns] do
+      live_resources "/users", Admin.UserLive
+      live_resources "/weighings", Admin.WeighingLive
+    end
   end
 
   scope "/", AkrasiaWeb do

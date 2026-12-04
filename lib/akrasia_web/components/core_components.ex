@@ -499,6 +499,20 @@ defmodule AkrasiaWeb.CoreComponents do
   end
 
   @doc """
+  Translates the texts of the Backpex admin pages (`config :backpex,
+  translator_function:`), in the gettext domain "backpex". The admin pages
+  stay English, so the domain has no translations and gettext returns the
+  msgid with its bindings filled in.
+  """
+  def translate_backpex({msg, opts}) do
+    if count = opts[:count] do
+      Gettext.dngettext(AkrasiaWeb.Gettext, "backpex", msg, msg, count, opts)
+    else
+      Gettext.dgettext(AkrasiaWeb.Gettext, "backpex", msg, opts)
+    end
+  end
+
+  @doc """
   Translates the errors for a field from a keyword list of errors.
   """
   def translate_errors(errors, field) when is_list(errors) do

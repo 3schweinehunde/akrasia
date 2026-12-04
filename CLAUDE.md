@@ -191,8 +191,15 @@ Prod is deployed and run the same way as pan, with Erlang and Elixir installed v
   (`MyWeighingLive.Index`, sorting by a fixed column list, paging), `/weighings/new` and
   `/weighings/:id/edit` (`MyWeighingLive.Form`), `/users/profile` (`UserLive.Profile`, no
   sudo mode), `/users/settings` (email and password, needs sudo mode).
-- Admin: `UserAuth` has `on_mount :require_admin` and the plug `require_admin_user` (#5);
-  the Backpex admin pages are still to be built (#46).
+- Admin (Backpex 0.24, #46, English only): `/admin/users` (`Admin.UserLive`) and
+  `/admin/weighings` (`Admin.WeighingLive`), layout `layouts/admin.html.heex` (Backpex app
+  shell with our links, theme toggle and log out). The `/admin` scope runs through the
+  plugs `require_authenticated_user` + `require_admin_user` and the live_session through
+  `on_mount {UserAuth, :require_admin}` (#5); keep every admin route in it. Changesets:
+  `User.admin_changeset/3` (no password; new users log in by magic link),
+  `Weighing.admin_changeset/3` (casts `user_id`). Deleting a user deletes their
+  weighings (FK `on_delete: :delete_all`, #39). Details and pitfalls:
+  [docs/claude/backpex.md](docs/claude/backpex.md).
 - `/dev/dashboard` and `/dev/mailbox` exist only in dev.
 - Sign-up bot filter (#31): hidden honeypot field `website` plus a minimum fill-in time;
   a suspected bot gets the same answer as a person but no account and no mail.

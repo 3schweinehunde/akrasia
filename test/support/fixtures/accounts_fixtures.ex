@@ -42,6 +42,13 @@ defmodule Akrasia.AccountsFixtures do
     user
   end
 
+  @doc "A confirmed user with `admin: true` (admins are set only via the DB or the admin pages)."
+  def admin_user_fixture(attrs \\ %{}) do
+    user = user_fixture(attrs)
+    {:ok, user} = user |> Ecto.Changeset.change(admin: true) |> Akrasia.Repo.update()
+    user
+  end
+
   def user_scope_fixture do
     user = user_fixture()
     user_scope_fixture(user)
