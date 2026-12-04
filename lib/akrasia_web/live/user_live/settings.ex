@@ -97,7 +97,7 @@ defmodule AkrasiaWeb.UserLive.Settings do
           disabled={!@delete_confirmed?}
           phx-disable-with={gettext("Deleting...")}
         >
-          {gettext("Delete account")}
+          <.icon name="hero-trash" class="size-5" /> {gettext("Delete account")}
         </.button>
       </.form>
     </Layouts.app>

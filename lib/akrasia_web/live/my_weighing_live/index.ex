@@ -57,14 +57,14 @@ defmodule AkrasiaWeb.MyWeighingLive.Index do
               <td>{Format.number(weighing.adipose)}</td>
               <td class="flex justify-end gap-2">
                 <.link navigate={~p"/weighings/#{weighing}/edit"} class="btn btn-ghost btn-xs">
-                  {gettext("Edit")}
+                  <.icon name="hero-pencil-square" class="size-4" /> {gettext("Edit")}
                 </.link>
                 <.link
                   phx-click={JS.push("delete", value: %{id: weighing.id})}
                   data-confirm={gettext("Are you sure?")}
                   class="btn btn-ghost btn-xs text-error"
                 >
-                  {gettext("Delete")}
+                  <.icon name="hero-trash" class="size-4" /> {gettext("Delete")}
                 </.link>
               </td>
             </tr>

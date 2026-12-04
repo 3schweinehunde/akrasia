@@ -36,22 +36,46 @@ defmodule AkrasiaWeb.Layouts do
         <ul class="flex flex-wrap items-center gap-x-4 gap-y-2 px-1">
           <%= if @current_scope && @current_scope.user do %>
             <li class="text-sm opacity-75">{@current_scope.user.email}</li>
-            <li><.link navigate={~p"/weighings"} class="link">{gettext("My Weighings")}</.link></li>
-            <li><.link navigate={~p"/diagram"} class="link">{gettext("Diagram")}</.link></li>
+            <li>
+              <.link navigate={~p"/weighings"} class="link inline-flex items-center gap-1">
+                <.icon name="hero-table-cells" class="size-4" /> {gettext("My Weighings")}
+              </.link>
+            </li>
+            <li>
+              <.link navigate={~p"/diagram"} class="link inline-flex items-center gap-1">
+                <.icon name="hero-chart-bar" class="size-4" /> {gettext("Diagram")}
+              </.link>
+            </li>
             <li :if={@current_scope.user.admin}>
-              <.link navigate={~p"/admin/users"} class="link">{gettext("Admin")}</.link>
+              <.link navigate={~p"/admin/users"} class="link inline-flex items-center gap-1">
+                <.icon name="hero-shield-check" class="size-4" /> {gettext("Admin")}
+              </.link>
             </li>
             <li>
-              <.link navigate={~p"/users/profile"} class="link">{gettext("Profile")}</.link>
+              <.link navigate={~p"/users/profile"} class="link inline-flex items-center gap-1">
+                <.icon name="hero-user-circle" class="size-4" /> {gettext("Profile")}
+              </.link>
             </li>
             <li>
-              <.link href={~p"/users/log-out"} method="delete" class="link">
-                {gettext("Log out")}
+              <.link
+                href={~p"/users/log-out"}
+                method="delete"
+                class="link inline-flex items-center gap-1"
+              >
+                <.icon name="hero-arrow-right-on-rectangle" class="size-4" /> {gettext("Log out")}
               </.link>
             </li>
           <% else %>
-            <li><.link href={~p"/users/register"} class="link">{gettext("Register")}</.link></li>
-            <li><.link href={~p"/users/log-in"} class="link">{gettext("Log in")}</.link></li>
+            <li>
+              <.link href={~p"/users/register"} class="link inline-flex items-center gap-1">
+                <.icon name="hero-user-plus" class="size-4" /> {gettext("Register")}
+              </.link>
+            </li>
+            <li>
+              <.link href={~p"/users/log-in"} class="link inline-flex items-center gap-1">
+                <.icon name="hero-arrow-left-on-rectangle" class="size-4" /> {gettext("Log in")}
+              </.link>
+            </li>
           <% end %>
           <li><.language_toggle /></li>
           <li><.theme_toggle /></li>
