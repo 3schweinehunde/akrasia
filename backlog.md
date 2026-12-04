@@ -26,11 +26,6 @@ otherwise.
   rate limit (#33), the theme choice in the browser's localStorage, or the
   login mails; it links to Twitter and uses `mailto://` (should be
   `mailto:`). The imprint has the same two links.
-- **#66 idna 7.1.0 has an advisory** (EEF-CVE-2026-117678, medium:
-  long `xn--` labels cause super-linear CPU use). The fix is idna 8.0.0,
-  but swoosh requires `< 8.0.0`. Update once swoosh allows it. The other
-  advisories found on 2026-12-04 (phoenix, phoenix_live_view, plug,
-  db_connection) were fixed by patch updates.
 
 ## 2. Languages
 
