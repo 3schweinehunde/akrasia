@@ -1,6 +1,6 @@
 # Akrasia: project knowledge for Claude
 
-This file, and later `docs/claude/<topic>.md` files linked from here, hold everything Claude
+This file and the `docs/claude/<topic>.md` files linked from it hold everything Claude
 has learned about this project. The setup is the same as in the sibling project pan
 (`../pan`). **Save new learnings here, not in local memory:** a short rule in this file,
 details in a `docs/claude/<topic>.md` file. Commit these changes like any other change.
@@ -11,7 +11,7 @@ of private people into these files. Keep everything above `<!-- usage-rules-star
 ## Working with the user
 
 - **Number** findings, options and open items, and keep the numbering going across sessions.
-  **Next new number: #67.** Update it here when you use new numbers. The user steers by
+  **Next new number: #71.** Update it here when you use new numbers. The user steers by
   number ("go with 3", "close #5").
 - While the user is "still exploring", only investigate and answer. Edit the backlog or the
   code only on an explicit request. Go step by step; the user prefers manual over automatic.
@@ -104,76 +104,15 @@ Dev and test databases: `akrasia_dev` / `akrasia_test`, user `postgres` / `postg
 (8 users, 1217 weighings 2010-06 to 2026-11). The user restores backups; Claude doesn't.
 Query the real data before proposing a cause for a bug. Use whatever is easier to
 reach, psql or Tidewave (user, 2026-12-04; unlike pan, Tidewave isn't required).
-`schema_migrations` on prod contains `20210119104900` (convert_datetime_to_date_in_weighings),
-whose file was deleted in 2021. It shows as "NO FILE" in `mix ecto.migrations` and is left as it is (#54).
+`schema_migrations` on prod contains `20210119104900`
+(convert_datetime_to_date_in_weighings), whose file was deleted in 2021. It shows as
+"NO FILE" in `mix ecto.migrations` and is left as it is (#54).
 `users_id_seq` was behind `max(users.id)` on prod (4 vs. 9, probably since the 2021 import),
 so sign-ups failed with a `users_pkey` error; fixed by migration `20261115220000` (#61).
 Prod is deployed and run the same way as pan, with Erlang and Elixir installed via asdf
-(`.tool-versions`); use pan's setup as the model. Prod reads `DATABASE_URL` and `SECRET_KEY_BASE` from the environment
-(`config/runtime.exs`, the same variables as before #17) and listens on port 9999 (IPv6).
-
-## Layout
-
-- `lib/akrasia/accounts.ex` is the single context. It holds the users, tokens **and**
-  weighings logic. There is no separate Weighings context.
-  - `list_users/1` and `list_weighings/1` take a criteria keyword list
-    (`paginate:`, `sort:`, `search:`, `like_search:`, `additional_params:`), which the grid
-    components build. `additional_params: %{user_id: id}` restricts weighings to one user.
-    `like_search` switches search to a case-insensitive substring match on `cast(col as text)`.
-  - `get_personal_weighings/1` returns one user's weighings ordered by date.
-    `get_comparators/1` returns the other users where `public == true`.
-  - `get_my_weighing!/2` scopes the lookup to the current user. Use it for user-facing routes.
-- `lib/akrasia/accounts/user.ex` defines the user fields `name`, `admin`, `height`
-  (in **cm**, decimal), `public`, `target`, `invitation_limit`, and the virtual `bot_check`.
-  - Registration needs `bot_check == 42` (an anti-bot question).
-  - The password rules are 8–80 characters with a lowercase letter, an uppercase letter and
-    a digit or punctuation character.
-  - `changeset/3` (the admin one) also validates the password and takes `opts`
-    (for example `hash_password:`).
-- `lib/akrasia/accounts/weighing.ex` has the fields `date`, `weight` (decimal kg),
-  `abdominal_girth` (integer), `adipose` (decimal) and `user_id`. Only date, weight and
-  user_id are required.
-
-### Web
-
-- Router scopes:
-  - Public: `/` (landing page with a registration form) and `/page/:template` (`imprint`,
-    `privacy`). `PageController.show` renders any template name given in the URL.
-  - Logged in (`require_authenticated_user`):
-    - `/weighings` is the `MyWeighingGrid` LiveView.
-    - `/weighings/*` (except index) is `MyWeighingController`.
-    - `/diagram` is the `WeighingDiagram` LiveView, the main feature.
-    - `/users/settings`.
-  - Admin (`require_authenticated_admin_user`, checks `user.admin`): `/admin/users` is the
-    `UserGrid` LiveView, `/admin/weighings` is `WeighingGrid`, plus the CRUD
-    controllers `UserController` and `WeighingController`.
-  - `/dashboard` (LiveDashboard) exists only in dev and test.
-- Grids: `AkrasiaWeb.Grid` (`live/components/grid.ex`) is a plain LiveComponent used by
-  `UserGrid`, `WeighingGrid` and `MyWeighingGrid`.
-  - It is configured with a `config` map (`heading`, `records_getter`,
-    `records_getter_params`, `path_helper`) and a `columns` list. A column has `field`
-    and `name`, plus optionally `searchable: true` and `presenter:` (a function of the
-    record).
-  - The grid LiveViews read `page`, `per_page`, `sort_by` and `sort_order` in
-    `handle_params` and call `String.to_atom` on the URL params.
-- `WeighingDiagram`:
-  - Computes BMI on the server as `weight / (height_cm/100)^2`, rounded to 2 decimals.
-  - Embeds the initial series as JSON in an inline `<script>` that defines the globals
-    `userSeries`, `chartOptions` and `overviewChartOptions`.
-  - The `Charts` hook in `assets/js/app.js` builds a main ApexCharts chart and a brush
-    overview chart from those globals.
-  - Server-to-client updates use `push_event`, with `"comparatorSeries"` (when a comparator
-    is clicked) and `"userSeries"` (after a new weighing is saved inline).
-  - Alpine `x-data` is kept across LiveView patches by `onBeforeElUpdated` → `Alpine.clone`.
-- LiveViews get the current user from `session["user_token"]` through
-  `Accounts.get_user_by_session_token`. There is no `on_mount` hook.
-- `MyWeighingController` gets the current user itself from the session or the remember-me
-  cookie (`get_current_user/1`) and does not use `conn.assigns.current_user`.
-- Shared SVG icons come from `use AkrasiaWeb.Icons`, which defines the module attributes
-  `@icon_asc`, `@icon_desc`, `@icon_show`, `@icon_edit` and `@icon_delete`.
-- Templates are `.heex`.
-- Fonts (Ubuntu) and the Line Awesome SVGs in `priv/static/svg/line_awesome_icons` are
-  checked in.
+(`.tool-versions`); use pan's setup as the model. Prod reads `DATABASE_URL` and
+`SECRET_KEY_BASE` from the environment (`config/runtime.exs`, the same variables as before
+#17) and listens on port 9999 (IPv6).
 
 ## Layout
 
@@ -185,9 +124,11 @@ Prod is deployed and run the same way as pan, with Erlang and Elixir installed v
   - `registration_changeset` (email + name), `profile_changeset` (name, height, public,
     target). Password rules are Phoenix's: 12–72 characters, no character classes.
 - `Akrasia.Weighings`: every function takes the scope, so users only see and change
-  their own weighings. `bmi/2` is the only BMI calculation. Comparators
-  (`list_comparators/1`, `get_comparator/2`) are only public users with a height, never
-  oneself; other ids are ignored.
+  their own weighings. `Weighing` has `date` and `weight` (kg, decimal, both required),
+  optionally `abdominal_girth` (cm, integer) and `adipose` (body fat %, decimal).
+  `bmi/2` is the only BMI calculation. Comparators (`list_comparators/1`,
+  `get_comparator/2`) are only public users with a height, never oneself; other ids are
+  ignored.
 - `Akrasia.RateLimit` (Hammer, ETS, in the children): mail-sending requests (sign-up,
   magic link) per client IP, 5 per 10 minutes. `AkrasiaWeb.ClientIP` reads `X-Real-IP` or
   the last `X-Forwarded-For` entry (endpoint `connect_info: [:peer_data, :x_headers]`).
