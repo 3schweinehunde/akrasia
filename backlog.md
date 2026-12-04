@@ -15,9 +15,10 @@ otherwise.
 
 - **#60 Privacy page is not up to date** (finding 2026-11-15, user decides):
   it does not mention the client IP kept in memory for the rate limits
-  (10 minutes for mails, #33; 5 minutes after failed logins, #59), the theme choice in the browser's localStorage, or the
-  login mails; it links to Twitter and uses `mailto://` (should be
-  `mailto:`). The imprint has the same two links.
+  (10 minutes for mails, #33; 5 minutes after failed logins, #59) or the
+  login mails; it links to Twitter (the imprint too). Both pages cite
+  TKG 2003, which was replaced by TKG 2021 (#91). Since #83 every change
+  goes into the English and the German template (`*_de.html.heex`).
 
 ## 2. Small fixes
 
