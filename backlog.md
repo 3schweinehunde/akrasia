@@ -21,9 +21,6 @@ since June 2026); the user has informed the users, and the plan stays (#53).
   3c (weighings, diagram) and 3d (Backpex admin) are done; each step is committed separately
   when the user says "commit". Still open:
   - **3e: migrations and dev tools:**
-    - #40 Re-add the index on `weighings.user_id` (#7).
-    - #41 Drop the unused column `invitation_limit` (#15); every prod user
-      has a value (9, 10, 96, 100), losing them is accepted (#56).
     - #52 Set up the dev tools like pan: tidewave, claude + usage_rules +
       igniter (installer), sobelow (`.sobelow-conf`). `.credo.exs` exists;
       igniter and igniter_js are already in the deps (3d).
