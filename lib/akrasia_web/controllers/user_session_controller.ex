@@ -2,6 +2,8 @@ defmodule AkrasiaWeb.UserSessionController do
   use AkrasiaWeb, :controller
 
   alias Akrasia.Accounts
+  alias Akrasia.RateLimit
+  alias AkrasiaWeb.ClientIP
   alias AkrasiaWeb.UserAuth
 
   def create(conn, %{"_action" => "confirmed"} = params) do
@@ -29,34 +31,51 @@ defmodule AkrasiaWeb.UserSessionController do
     end
   end
 
-  # email + password login
+  # email + password login, failed attempts are rate limited per client IP (#59)
   defp create(conn, %{"user" => user_params}, info) do
     %{"email" => email, "password" => password} = user_params
+    ip = ClientIP.from_conn(conn)
 
-    if user = Accounts.get_user_by_email_and_password(email, password) do
-      conn
-      |> put_flash(:info, info)
-      |> UserAuth.log_in_user(user, user_params)
-    else
-      # In order to prevent user enumeration attacks, don't disclose whether the email is registered.
-      conn
-      |> put_flash(:error, gettext("Invalid email or password"))
-      |> put_flash(:email, String.slice(email, 0, 160))
-      |> redirect(to: ~p"/users/log-in")
+    cond do
+      not RateLimit.login_allowed?(ip) ->
+        conn
+        |> put_flash(
+          :error,
+          gettext("Too many failed login attempts. Please try again in a few minutes.")
+        )
+        |> put_flash(:email, String.slice(email, 0, 160))
+        |> redirect(to: ~p"/users/log-in")
+
+      user = Accounts.get_user_by_email_and_password(email, password) ->
+        conn
+        |> put_flash(:info, info)
+        |> UserAuth.log_in_user(user, user_params)
+
+      true ->
+        RateLimit.login_failed(ip)
+
+        # In order to prevent user enumeration attacks, don't disclose whether the email is registered.
+        conn
+        |> put_flash(:error, gettext("Invalid email or password"))
+        |> put_flash(:email, String.slice(email, 0, 160))
+        |> redirect(to: ~p"/users/log-in")
     end
   end
 
-  def update_password(conn, %{"user" => user_params} = params) do
+  # Logs the user in with the new password directly instead of through
+  # create/3, so a password change works even when the IP is rate limited.
+  def update_password(conn, %{"user" => user_params}) do
     user = conn.assigns.current_scope.user
     true = Accounts.sudo_mode?(user)
-    {:ok, {_user, expired_tokens}} = Accounts.update_user_password(user, user_params)
+    {:ok, {user, expired_tokens}} = Accounts.update_user_password(user, user_params)
 
     # disconnect all existing LiveViews with old sessions
     UserAuth.disconnect_sessions(expired_tokens)
 
     conn
     |> put_session(:user_return_to, ~p"/users/settings")
-    |> create(params, gettext("Password updated successfully!"))
+    |> put_flash(:info, gettext("Password updated successfully!"))
+    |> UserAuth.log_in_user(user, user_params)
   end
 
   def delete(conn, _params) do

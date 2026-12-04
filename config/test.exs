@@ -35,7 +35,7 @@ config :akrasia, :children, [
 # Bot filter (#31) and rate limit (#33) would reject the quick, repeated
 # sign-ups of the test suite; their own tests set them explicitly.
 config :akrasia, :signup_min_seconds, 0
-config :akrasia, Akrasia.RateLimit, mail_limit: 1000
+config :akrasia, Akrasia.RateLimit, mail_limit: 1000, login_limit: 1000
 
 # In test we don't send emails
 config :akrasia, Akrasia.Mailer, adapter: Swoosh.Adapters.Test

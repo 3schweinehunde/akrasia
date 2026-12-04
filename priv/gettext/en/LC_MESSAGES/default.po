@@ -178,7 +178,7 @@ msgstr ""
 msgid "Imprint"
 msgstr ""
 
-#: lib/akrasia_web/controllers/user_session_controller.ex:43
+#: lib/akrasia_web/controllers/user_session_controller.ex:59
 #, elixir-autogen, elixir-format
 msgid "Invalid email or password"
 msgstr ""
@@ -237,7 +237,7 @@ msgstr ""
 msgid "Log out"
 msgstr ""
 
-#: lib/akrasia_web/controllers/user_session_controller.ex:64
+#: lib/akrasia_web/controllers/user_session_controller.ex:83
 #, elixir-autogen, elixir-format
 msgid "Logged out successfully."
 msgstr ""
@@ -282,7 +282,7 @@ msgstr ""
 msgid "Password"
 msgstr ""
 
-#: lib/akrasia_web/controllers/user_session_controller.ex:59
+#: lib/akrasia_web/controllers/user_session_controller.ex:77
 #, elixir-autogen, elixir-format
 msgid "Password updated successfully!"
 msgstr ""
@@ -353,7 +353,7 @@ msgstr ""
 msgid "Target weight (kg)"
 msgstr ""
 
-#: lib/akrasia_web/controllers/user_session_controller.ex:27
+#: lib/akrasia_web/controllers/user_session_controller.ex:29
 #, elixir-autogen, elixir-format
 msgid "The link is invalid or it has expired."
 msgstr ""
@@ -384,7 +384,7 @@ msgstr ""
 msgid "Update email instructions"
 msgstr ""
 
-#: lib/akrasia_web/controllers/user_session_controller.ex:8
+#: lib/akrasia_web/controllers/user_session_controller.ex:10
 #, elixir-autogen, elixir-format
 msgid "User confirmed successfully."
 msgstr ""
@@ -404,7 +404,7 @@ msgstr ""
 msgid "Welcome %{email}"
 msgstr ""
 
-#: lib/akrasia_web/controllers/user_session_controller.ex:12
+#: lib/akrasia_web/controllers/user_session_controller.ex:14
 #, elixir-autogen, elixir-format
 msgid "Welcome back!"
 msgstr ""
@@ -576,4 +576,9 @@ msgstr ""
 #: lib/akrasia_web/live/weighing_diagram_live.ex:96
 #, elixir-autogen, elixir-format
 msgid "Weight (kg)"
+msgstr ""
+
+#: lib/akrasia_web/controllers/user_session_controller.ex:44
+#, elixir-autogen, elixir-format
+msgid "Too many failed login attempts. Please try again in a few minutes."
 msgstr ""

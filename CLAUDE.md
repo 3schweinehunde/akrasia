@@ -140,8 +140,11 @@ showed "DATABASE_URL is missing"; `systemd-analyze verify <unit>` finds such lin
   `bmi/2` is the only BMI calculation. Comparators (`list_comparators/1`,
   `get_comparator/2`) are only public users with a height, never oneself; other ids are
   ignored.
-- `Akrasia.RateLimit` (Hammer, ETS, in the children): mail-sending requests (sign-up,
-  magic link) per client IP, 5 per 10 minutes. `AkrasiaWeb.ClientIP` reads `X-Real-IP` or
+- `Akrasia.RateLimit` (Hammer, ETS, fixed windows, in the children), per client IP:
+  mail-sending requests (sign-up, magic link), 5 per 10 minutes; failed password logins,
+  5 per 5 minutes (#59; only failures count, then `UserSessionController` refuses even the
+  right password; `update_password` logs in directly, so it isn't limited).
+  `AkrasiaWeb.ClientIP` (`from_socket/1`, `from_conn/1`) reads `X-Real-IP` or
   the last `X-Forwarded-For` entry (endpoint `connect_info: [:peer_data, :x_headers]`).
   Prod's nginx sets `X-Real-IP $remote_addr` (checked 2026-12-04, #58); the app's port
   9999 listens on all interfaces but the firewall blocks it from outside (#77), so the
@@ -172,7 +175,8 @@ showed "DATABASE_URL is missing"; `systemd-analyze verify <unit>` finds such lin
   a suspected bot gets the same answer as a person but no account and no mail.
   `config :akrasia, :signup_min_seconds` (default 3) and
   `config :akrasia, Akrasia.RateLimit, mail_limit:` (default 5) are set to 0 and 1000 in
-  `config/test.exs`; the bot filter tests set them explicitly.
+  `config/test.exs` (`login_limit:` too, 1000); the bot filter and login rate limit
+  tests set them explicitly.
 - Diagram: the `BmiChart` hook (`assets/js/bmi_chart.js`) gets the initial data from data
   attributes (`data-series` as `[[iso_date, bmi], ...]`, `data-target-bmi`) and updates
   through `push_event` ("user-series", "comparator-series"). It opens with the full

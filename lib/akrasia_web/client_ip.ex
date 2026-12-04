@@ -1,6 +1,7 @@
 defmodule AkrasiaWeb.ClientIP do
   @moduledoc """
-  The client's IP address in a LiveView, for rate limiting (#33).
+  The client's IP address in a LiveView or a controller, for rate limiting
+  (#33, #59).
 
   In prod akrasia runs behind nginx, so the peer address is nginx itself.
   The real client comes from `X-Real-IP`, or the last entry of
@@ -9,8 +10,8 @@ defmodule AkrasiaWeb.ClientIP do
   them) the peer address is used, and in prod all clients then share one
   limit.
 
-  Needs `connect_info: [:peer_data, :x_headers, ...]` on the LiveView socket
-  in the endpoint. Only available while mounting.
+  In a LiveView it needs `connect_info: [:peer_data, :x_headers, ...]` on the
+  socket in the endpoint, and is only available while mounting.
   """
   import Phoenix.LiveView, only: [get_connect_info: 2, connected?: 1]
 
@@ -25,6 +26,13 @@ defmodule AkrasiaWeb.ClientIP do
     else
       "unknown"
     end
+  end
+
+  @doc """
+  Returns the client IP of a request as a string.
+  """
+  def from_conn(%Plug.Conn{} = conn) do
+    from_headers(conn.req_headers) || from_peer(%{address: conn.remote_ip})
   end
 
   @doc false

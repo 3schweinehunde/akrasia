@@ -13,12 +13,9 @@ otherwise.
 
 ## 1. Security problems
 
-- **#59 Password login has no rate limit.** #33 covers only requests that
-  send mails. Password guessing on `/users/log-in` is not limited
-  (finding 2026-11-15, user decides).
 - **#60 Privacy page is not up to date** (finding 2026-11-15, user decides):
-  it does not mention the client IP kept in memory for 10 minutes for the
-  rate limit (#33), the theme choice in the browser's localStorage, or the
+  it does not mention the client IP kept in memory for the rate limits
+  (10 minutes for mails, #33; 5 minutes after failed logins, #59), the theme choice in the browser's localStorage, or the
   login mails; it links to Twitter and uses `mailto://` (should be
   `mailto:`). The imprint has the same two links.
 
