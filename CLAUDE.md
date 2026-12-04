@@ -118,7 +118,9 @@ listens on port 9999 (IPv6) behind nginx. `config/runtime.exs` reads `DATABASE_U
 `SECRET_KEY_BASE` (and `AKRASIA_MAILER_PASSWORD`) at every start, from an env file outside
 the checkout that the unit loads (`EnvironmentFile=`, like pan; template and path in
 [prod.env.example](prod.env.example)). In the unit file itself a `%` would have to be
-written as `%%` (systemd specifiers); in the env file it doesn't. Before #17
+written as `%%` (systemd specifiers); in the env file it doesn't. Prod mix tasks
+(`MIX_ENV=prod mix ecto.migrate`) read `runtime.exs` too, so the deploy shell loads the env
+file with the loop in `prod.env.example` (not `source`: `'` and `$` in the values). Before #17
 they came from `config/prod.secret.exs`, baked in at build time, so broken lines in the
 unit went unnoticed until the first deploy after #17 (2026-12-04: 502, then `journalctl -u`
 showed "DATABASE_URL is missing"; `systemd-analyze verify <unit>` finds such lines).
