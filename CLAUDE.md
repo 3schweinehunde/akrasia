@@ -51,8 +51,9 @@ of private people into these files. Keep everything above `<!-- usage-rules-star
 Weight tracking and comparison app. Users record weighings (date, weight, optionally
 abdominal girth and body fat). They see their BMI over time in a chart and can compare
 it with other users who have made their profile public. Production runs at
-https://akrasia.informatom.com. The UI texts are English gettext msgids; German
-translations come later (#28).
+https://akrasia.informatom.com. The UI is in English and German (#28): English gettext
+msgids, German in `priv/gettext/de`, EN/DE switcher in the navbar. Decisions, code map
+and gotchas: [docs/claude/multilingual.md](docs/claude/multilingual.md).
 
 ## Stack
 
@@ -96,8 +97,9 @@ cd assets && npm test     # vitest + jsdom, assets/js/*.test.js; ECharts is mock
 mix credo --strict
 mix sobelow               # reports nothing; any output is new and needs a look
 mix usage_rules.sync      # after adding a dep with usage rules (list in mix.exs)
-mix gettext.extract --merge   # before every commit touching texts; then clear "fuzzy"
-                              # flags in priv/gettext/en (they are wrong guesses, as in pan)
+mix gettext.extract --merge   # before every commit touching texts; then fill the new
+                              # German entries in priv/gettext/de and clear "fuzzy" flags
+                              # in en and de (they are wrong guesses, as in pan)
 mix assets.deploy         # tailwind + esbuild --minify, phx.digest
 ```
 
@@ -131,7 +133,8 @@ showed "DATABASE_URL is missing"; `systemd-analyze verify <unit>` finds such lin
   (`Akrasia.Accounts.Scope`, `@current_scope`).
   - `User` fields beyond the generator: `name` (required, shown to others), `height`
     (cm, decimal, needed for the BMI), `public` (others can compare with them), `target`
-    (kg), `admin` (never castable from user input; admins only, via the admin pages).
+    (kg), `admin` (never castable from user input; admins only, via the admin pages),
+    `locale` ("en"/"de" or nil, the switcher's choice, #79).
   - `registration_changeset` (email + name), `profile_changeset` (name, height, public,
     target). Password rules are Phoenix's: 12–72 characters, no character classes.
 - `Akrasia.Weighings`: every function takes the scope, so users only see and change
@@ -154,15 +157,15 @@ showed "DATABASE_URL is missing"; `systemd-analyze verify <unit>` finds such lin
 
 ### Web
 
-- Public: `/` (home), `/imprint`, `/privacy` (legal texts, not in gettext), `/users/register`,
-  `/users/log-in`.
+- Public: `/` (home), `/imprint`, `/privacy` (legal texts, not in gettext: German versions
+  in `*_de.html.heex`, change both, #83), `/users/register`, `/users/log-in`.
 - Logged in (`live_session :require_authenticated_user`): `/diagram`
   (`WeighingDiagramLive`, the main page; login redirects here), `/weighings`
   (`MyWeighingLive.Index`, sorting by a fixed column list, paging), `/weighings/new` and
   `/weighings/:id/edit` (`MyWeighingLive.Form`), `/users/profile` (`UserLive.Profile`, no
   sudo mode), `/users/settings` (email and password, needs sudo mode).
-- Admin (Backpex 0.24, #46, English only): `/admin/users` (`Admin.UserLive`) and
-  `/admin/weighings` (`Admin.WeighingLive`), layout `layouts/admin.html.heex` (Backpex app
+- Admin (Backpex 0.24, #46, English only via `on_mount {AkrasiaWeb.Locale, :english}`,
+  #81): `/admin/users` (`Admin.UserLive`) and `/admin/weighings` (`Admin.WeighingLive`), layout `layouts/admin.html.heex` (Backpex app
   shell with our links, theme toggle and log out). The `/admin` scope runs through the
   plugs `require_authenticated_user` + `require_admin_user` and the live_session through
   `on_mount {UserAuth, :require_admin}` (#5); keep every admin route in it. Changesets:

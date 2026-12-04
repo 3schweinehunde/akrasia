@@ -28,13 +28,7 @@ otherwise.
   magic-link mails didn't arrive on prod (#74). How to make it visible
   (log, error mail, flash) is open.
 
-## 3. Languages
-
-- **#28 German translations.** All UI texts are English gettext msgids since
-  #17 (user: English first). Add the German translations and language
-  switching like pan. Reference: `../pan/docs/claude/multilingual.md`.
-
-## 4. Elsewhere
+## 3. Elsewhere
 
 - **#31 The same bot filter for pan:** honeypot field + minimum fill-in time
   instead of the "42" question, as built in akrasia's
