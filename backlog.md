@@ -11,9 +11,7 @@ otherwise.
 
 ---
 
-## 1. Security problems
-
-## 2. Small fixes
+## 1. Small fixes
 
 - **#73 A failed mail send is invisible** (finding 2026-12-04): the
   callers of `UserNotifier` ignore `Mailer.deliver`'s result, so the page
