@@ -30,6 +30,8 @@ of private people into these files. Keep everything above `<!-- usage-rules-star
   and wait. Never amend a commit after handing it over for pushing; add a new
   commit instead. The user pushes and deploys on their own: never claim commits are
   undeployed, say what a deploy of them needs (migrations, assets, console steps).
+  Splitting a step into several commits is always fine and needs no question: it
+  keeps the history easier to analyse, commits are free (user, 2026-12-04).
 - Writing tests is encouraged (user, 2026-11-15): add tests for what you build. The
   old suite was generator scaffolding and was removed in #17 step 3a.
 - Unrelated `mix format` changes are welcome: commit them separately as "mix format".
@@ -100,9 +102,10 @@ mix assets.deploy         # tailwind + esbuild --minify, phx.digest
 Dev and test databases: `akrasia_dev` / `akrasia_test`, user `postgres` / `postgres` on localhost
 (Postgres 18). `akrasia_dev` is a prod backup, restored by the user on 2026-11-15
 (8 users, 1217 weighings 2010-06 to 2026-11). The user restores backups; Claude doesn't.
-Query the real data before proposing a cause for a bug. `schema_migrations` on prod
-contains `20210119104900` (convert_datetime_to_date_in_weighings), whose file was deleted
-in 2021. It shows as "NO FILE" in `mix ecto.migrations` and is left as it is (#54).
+Query the real data before proposing a cause for a bug. Use whatever is easier to
+reach, psql or Tidewave (user, 2026-12-04; unlike pan, Tidewave isn't required).
+`schema_migrations` on prod contains `20210119104900` (convert_datetime_to_date_in_weighings),
+whose file was deleted in 2021. It shows as "NO FILE" in `mix ecto.migrations` and is left as it is (#54).
 `users_id_seq` was behind `max(users.id)` on prod (4 vs. 9, probably since the 2021 import),
 so sign-ups failed with a `users_pkey` error; fixed by migration `20261115220000` (#61).
 Prod is deployed and run the same way as pan, with Erlang and Elixir installed via asdf
