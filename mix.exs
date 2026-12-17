@@ -158,6 +158,7 @@ defmodule Akrasia.MixProject do
       precommit: [
         "compile --warnings-as-errors",
         "deps.unlock --unused",
+        "cmd mix hex.audit",
         "format",
         "test",
         "cmd npm test --prefix assets"
