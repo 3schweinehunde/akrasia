@@ -37,8 +37,16 @@ defmodule Akrasia.ExceptionNotification do
   # not from a remote console's group leader, not logged while a mail is
   # being sent (log/2 runs in the logging process), not known noise
   defp mail?(meta, text) do
-    local?(meta) and !Process.get(@sending) and !String.contains?(text, @ignored)
+    local?(meta) and !Process.get(@sending) and !protocol_error?(meta) and
+      !String.contains?(text, @ignored)
   end
+
+  # Bandit logs every malformed request it rejects (e.g. HTTP/1.1 without a
+  # Host header, #116) as an error. They come from clients, not from us, so
+  # they stay in the journal but aren't mailed (#118). Exceptions raised in
+  # our plugs are logged from elsewhere in Bandit and are still mailed.
+  defp protocol_error?(%{mfa: {Bandit.Logger, :maybe_log_protocol_error, _arity}}), do: true
+  defp protocol_error?(_meta), do: false
 
   defp local?(%{gl: group_leader}), do: node(group_leader) == node()
   defp local?(_meta), do: true

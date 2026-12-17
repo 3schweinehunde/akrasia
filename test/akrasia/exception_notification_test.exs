@@ -34,6 +34,19 @@ defmodule Akrasia.ExceptionNotificationTest do
     refute_receive {:email, _}, 200
   end
 
+  test "malformed requests rejected by Bandit are not mailed (#118)", %{config: config} do
+    meta = %{domain: [:elixir, :bandit], mfa: {Bandit.Logger, :maybe_log_protocol_error, 4}}
+    message = "** (Bandit.HTTPError) Unable to obtain host and port: No host header"
+    ExceptionNotification.log(event(message, meta), config)
+    refute_receive {:email, _}, 200
+  end
+
+  test "other errors logged by Bandit are mailed", %{config: config} do
+    meta = %{domain: [:elixir, :bandit], mfa: {Bandit.Pipeline, :handle_error, 7}}
+    ExceptionNotification.log(event("** (RuntimeError) boom", meta), config)
+    assert_receive {:email, %Swoosh.Email{}}, 1000
+  end
+
   test "a broken event doesn't raise, :logger would drop the handler", %{config: config} do
     assert :ok = ExceptionNotification.log(%{meta: %{}, msg: :nonsense}, config)
   end
